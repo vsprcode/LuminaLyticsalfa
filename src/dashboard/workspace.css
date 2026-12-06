@@ -436,3 +436,11 @@ html:has(#mobile-menu[open]) { overflow:hidden; }
 @media(prefers-reduced-motion:reduce) {
   #mobile-menu, #mobile-menu[open] { transition:none; transform:none; }
 }
+
+.rail-footer .lab-link {
+  display:flex; align-items:center; gap:10px; padding:12px 9px; border-radius:12px;
+  color:var(--muted); font-weight:550; text-decoration:none;
+}
+.rail-footer .lab-link:hover { background:var(--btn-hover); color:var(--ink); }
+.lab-link .glyph { --glyph:url('lucide-static/icons/waves.svg'); }
+#mobile-menu .rail-footer { display:flex; flex-wrap:wrap; }

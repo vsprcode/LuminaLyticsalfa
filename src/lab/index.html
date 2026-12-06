@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório de gráficos · Lumina Lyrics</title>
+</head>
+<body>
+  <main>
+    <header>
+      <div><a href="/dashboard/#operacao">← Painel Lumina</a><h1>Gráficos reativos</h1></div>
+      <button id="project" type="button">Abrir telão ↗</button>
+    </header>
+    <div class="studio">
+      <section class="monitor" aria-label="Prévia da composição">
+        <div id="stage">
+          <div id="decoration" aria-hidden="true"></div>
+          <div id="visualizer" aria-hidden="true"></div>
+          <p id="lyric"></p>
+        </div>
+        <div class="sources">
+          <label>Fonte do som
+            <select id="source"><option value="demo">Demonstração</option><option value="mic">Microfone</option><option value="file">Arquivo de áudio</option></select>
+          </label>
+          <label id="audio-picker" hidden>Escolher áudio<input id="audio-file" type="file" accept="audio/*"></label>
+          <button id="play" type="button">Iniciar</button>
+          <p id="status" role="status"></p>
+        </div>
+      </section>
+      <section class="inspector" aria-label="Editor da composição">
+        <h2>Composição</h2>
+        <form id="scene">
+          <div class="fields">
+            <label>Enquadramento<select name="layout"><option value="wide">Horizontal · 16:9</option><option value="square">Quadrado · 1:1</option><option value="portrait">Vertical · 9:16</option></select></label>
+            <label>Fonte da letra<select name="font"><option>DM Sans</option><option>Space Grotesk</option><option>Barlow Condensed</option><option>Orbitron</option></select></label>
+          </div>
+          <label>Letra da apresentação<textarea name="lyric" rows="2" maxlength="180"></textarea></label>
+          <label>Cor de destaque<input name="accent" type="color"></label>
+          <div class="image-row"><label>Imagem da composição<input id="image" type="file" accept="image/png,image/jpeg,image/webp,image/avif"></label><button id="remove-image" type="button">Remover</button></div>
+          <h2>Reação ao som</h2>
+          <label>Elemento<select id="layer"><option value="visualizer">Gráfico</option><option value="decoration">Imagem ou fundo</option><option value="lyric">Letra</option></select></label>
+          <label>Efeito<select id="effect"></select></label>
+          <div class="fields">
+            <label>De (Hz)<input id="low" type="number" min="20" max="15999" required></label>
+            <label>Até (Hz)<input id="high" type="number" min="21" max="16000" required></label>
+          </div>
+          <label>Intensidade<input id="strength" type="range" min="0" max="100"></label>
+          <label>Nível da faixa <meter id="energy" min="0" max="1" value="0"></meter></label>
+          <p id="editor-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
