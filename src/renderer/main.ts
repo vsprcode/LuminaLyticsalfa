@@ -21,6 +21,7 @@ import { NO_MODULATION, type AudioModulation } from '../engines/audio/reactions.
 import { FOCUS_BANDS, TEXT_PULSE_MAX } from '../engines/audio/settings.ts';
 
 const params = new URLSearchParams(location.search);
+const web = import.meta.env.MODE === 'web';
 const preview = params.get('preview') === '1';
 let debug = params.get('debug') === '1';
 
@@ -189,7 +190,7 @@ function applyTextPulse(amount: number): void {
   stageEl.style.setProperty('--text-pulse', scale.toFixed(4));
 }
 /** A pré-visualização do painel nunca captura áudio. */
-const audioReactor = preview
+const audioReactor = preview || web
   ? null
   : new AudioReactor({
       onModulation: (mod, settings, bands) => {
@@ -441,7 +442,32 @@ const socket = new ReconnectingSocket(socketUrl(`role=renderer${preview ? '&prev
     updateHud();
   },
 });
-socket.start();
+if (web) {
+  const id = params.get('session');
+  connEl.title = 'Conexão com o painel web';
+  if (id) {
+    const channel = new BroadcastChannel('lumina-projection-' + id);
+    channel.onmessage = ({ data }: MessageEvent<ServerMessage | { type: 'spectrum'; bands: Float32Array | null }>) => {
+      if (data.type === 'spectrum') {
+        const bands = data.bands;
+        const energy = bands ? Math.max(...bands.subarray(0, 36)) : 0;
+        background?.setAudio(
+          { ...NO_MODULATION, bassLine: energy, focusDrive: energy, gradient: energy, light: energy },
+          bands ? { enabled: true, style: 'equalizador', color: '#c5adff', y: .2, width: .8, thickness: 2 } : null,
+          bands ?? undefined,
+          FOCUS_BANDS.baixo,
+        );
+      } else {
+        connEl.dataset.state = 'ok';
+        handleMessage(data);
+      }
+    };
+    channel.postMessage('ready');
+    window.addEventListener('pagehide', () => channel.close(), { once: true });
+  }
+} else {
+  socket.start();
+}
 
 // Vigia: sem notícias do servidor por tempo demais, a letra sai da tela (nunca fica "congelada").
 setInterval(() => {

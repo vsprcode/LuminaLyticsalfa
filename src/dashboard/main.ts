@@ -38,6 +38,7 @@ const logDebug = $<HTMLInputElement>('log-debug');
 const toast = $('toast');
 
 const web = import.meta.env.MODE === 'web';
+let webControl: ((action: string, body: Record<string, unknown>) => boolean) | undefined;
 const localRequired = 'Este controle precisa do servidor local do Lumina.';
 let status: StatusSnapshot | null = null;
 
@@ -73,7 +74,7 @@ function notify(message: string, isError = false): void {
 
 async function control(action: string, body: Record<string, unknown> = {}): Promise<void> {
   if (web) {
-    notify(localRequired);
+    if (!webControl?.(action, body)) notify(localRequired);
     return;
   }
   try {
@@ -1354,7 +1355,6 @@ for (const [id, action] of Object.entries(LIVE_TOGGLES)) {
   });
 }
 $('live-audio').addEventListener('click', () => {
-  if (web) { location.hash = 'audio'; return; }
   const on = $('live-audio').getAttribute('aria-pressed') === 'true';
   void control('audio/enabled', { enabled: !on });
 });
@@ -1442,7 +1442,7 @@ const socket = new ReconnectingSocket(socketUrl('role=dashboard'), {
 if (web) {
   tokenInput.disabled = true;
   setText('token-hint', 'Configure o token no aplicativo local.');
-  void import('./web.ts');
+  void import('./web.ts').then(module => { webControl = module.controlProjection; });
 } else {
   socket.start();
 }

@@ -11,7 +11,3 @@
 #spectrum-figure figcaption { grid-column:2; font-size:12px; }
 #spectrum-figure:fullscreen { align-content:center; padding:5vw; color:white; background:#0b1020; }
 #spectrum-figure:fullscreen canvas { height:78vh; }
-.web-preview-message {
-  display:grid; place-items:center; margin:0; min-height:clamp(160px,30vh,340px);
-  padding:16px; text-align:center; color:#c9cbd3; background:#0b1020;
-}
