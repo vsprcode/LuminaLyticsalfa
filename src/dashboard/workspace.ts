@@ -1,3 +1,4 @@
+import { setSum } from './system-status.ts';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { animate } from 'motion/mini';
@@ -6,6 +7,10 @@ import { styleButton } from './ui/button.ts';
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-action], .live-grid button, .transport button')) {
   const variant = button.dataset.action === 'primary' ? 'default' : 'outline';
   styleButton(button, variant);
+}
+
+for (const card of document.querySelectorAll<HTMLElement>('.signal-bank .sum')) {
+  setSum(card.id, 'off', card.textContent.trim());
 }
 
 const themeButton = document.querySelector<HTMLButtonElement>('#panel-dark')!;

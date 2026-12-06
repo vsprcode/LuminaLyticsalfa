@@ -14,6 +14,7 @@ import { BackgroundEngine } from '../engines/graphics/background-engine.ts';
 import { findBackground, lookOf, type BackgroundDef } from '../engines/graphics/backgrounds.ts';
 import { judgeMetric, overallVerdict, VERDICT_TEXT, type Verdict } from '../shared/metric-judgement.ts';
 import './workspace.ts';
+import { setSum } from './system-status.ts';
 import './style.css';
 import './workspace.css';
 import './welcome.ts';
@@ -785,25 +786,6 @@ const CONN_TEXT: Record<string, string> = {
 };
 
 // ---------- Resumo e dispositivo de saída (Fase 7, etapa B) ----------
-
-type SumState = 'ok' | 'warn' | 'error' | 'off' | 'info';
-
-function setSum(id: string, state: SumState, text: string, title = ''): void {
-  const el = $(id);
-  el.dataset.state = state;
-  if (el.dataset.summary !== text) {
-    el.dataset.summary = text;
-    const separator = text.indexOf(': ');
-    const label = document.createElement('span');
-    label.className = 'sum-label';
-    label.textContent = text.slice(0, separator);
-    const value = document.createElement('strong');
-    value.className = 'sum-value';
-    value.textContent = text.slice(separator + 2);
-    el.replaceChildren(label, value);
-  }
-  el.title = title;
-}
 
 /** Faixa do topo: seis indicadores para bater o olho durante o culto (10.1). */
 function renderSummary(s: StatusSnapshot): void {

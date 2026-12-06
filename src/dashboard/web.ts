@@ -7,7 +7,10 @@ const audioView = document.querySelector<HTMLElement>('#audio')!;
 const banner = document.createElement('p');
 banner.className = 'live-banner';
 banner.textContent = 'Painel web. Use o Simulador para testar letras, efeitos e controles no telão. A conexão com o Holyrics usa o aplicativo local.';
-document.querySelector('.workspace-head')!.after(banner);
+document.querySelector('#conexao')!.before(banner);
+const syncNotice = () => { banner.hidden = location.hash !== '#conexao'; };
+syncNotice();
+window.addEventListener('hashchange', syncNotice);
 
 audioView.insertAdjacentHTML('afterbegin', `
   <section class="card web-audio" aria-labelledby="spectrum-title">

@@ -1,3 +1,4 @@
+import { setSum } from './system-status.ts';
 import { BUILTIN_BACKGROUNDS, findBackground, lookOf } from '../engines/graphics/backgrounds.ts';
 import { resolveTheme } from '../engines/themes/apply.ts';
 import { validateTheme } from '../engines/themes/schema.ts';
@@ -32,13 +33,28 @@ let autoplay: ReturnType<typeof setInterval> | undefined;
 let burst: ReturnType<typeof setInterval> | undefined;
 let command: DisplayCommand | undefined;
 let bands: Float32Array | null = null;
+let projectionWindow: Window | null = null;
+
+function renderOutputStatus() {
+  if (operation.black) setSum('sum-telao', 'warn', 'Telão: tela preta');
+  else if (projectionWindow && !projectionWindow.closed) setSum('sum-telao', 'ok', 'Telão: janela aberta');
+  else setSum('sum-telao', 'info', 'Telão: prévia no painel');
+}
 
 function send(message: ServerMessage) { channel.postMessage(message); }
 function press(button: string, active: boolean) { select(button).setAttribute('aria-pressed', String(active)); }
 
 export function sendProjectionAudio(next: Float32Array | null) {
+  const sourceChanged = Boolean(bands) !== Boolean(next);
   bands = next;
+  if (sourceChanged) renderAudioStatus();
   if (reactive) channel.postMessage({ type: 'spectrum', bands });
+}
+
+function renderAudioStatus() {
+  if (!reactive) setSum('sum-audio', 'off', 'Áudio: desligado');
+  else if (!bands) setSum('sum-audio', 'warn', 'Áudio: escolha uma fonte');
+  else setSum('sum-audio', 'ok', 'Áudio: capturando');
 }
 
 function publish() {
@@ -53,10 +69,15 @@ function publish() {
   };
   send({ type: 'display', command, replay: false });
   select('mode-badge').hidden = !running;
+  select('state-badge').dataset.state = active ? 'PRESENTING' : 'DISCONNECTED';
+  select('state-badge').textContent = active ? 'Apresentando' : 'Modo web';
+  select('ws-indicator').dataset.state = running ? 'ok' : 'down';
+  select('ws-indicator').title = 'Estado do simulador web';
+  setSum('sum-holyrics', running ? 'ok' : 'off', running ? 'Simulador: ativo no navegador' : 'Simulador: parado');
   select('transport').hidden = !active;
   select<HTMLFieldSetElement>('sim-controls').disabled = !running;
   select('now-song').textContent = active ? song.name : 'Aguardando apresentação';
-  select('now-slide').textContent = active ? `${slideIndex + 1} / ${song.slides.length}` : '';
+  select('now-slide').textContent = active ? `Slide ${slideIndex + 1} de ${song.slides.length}` : '';
   select('pres-name').textContent = active ? song.name : '—';
   select('pres-slide').textContent = active ? String(slideIndex + 1) : '—';
   select('shown-text').textContent = active && !operation.black && !operation.hidden ? slide.text : '—';
@@ -124,6 +145,7 @@ export function controlProjection(action: string, body: Record<string, unknown>)
     press(live[1], operation[live[0]]);
     send({ type: 'operation', operation });
     select('live-status').textContent = 'Comando enviado ao telão web.';
+    renderOutputStatus();
     return true;
   }
   switch (action) {
@@ -144,7 +166,7 @@ export function controlProjection(action: string, body: Record<string, unknown>)
       animation = { ...baseAnimation, ...resolved.animation };
       graphics = { ...graphics, ...resolved.look, background: resolved.background, enabled: true };
       select('theme-current').textContent = theme.name;
-      select('sum-tema').textContent = 'Tema: ' + theme.name;
+      setSum('sum-tema', 'ok', 'Tema: ' + theme.name);
       select('bg-current').textContent = findBackground(BUILTIN_BACKGROUNDS, resolved.background).name;
       press('toggle-graphics', true);
       select('toggle-graphics').textContent = 'Fundo animado: ligado';
@@ -179,6 +201,7 @@ export function controlProjection(action: string, body: Record<string, unknown>)
       return true;
     case 'audio/enabled':
       reactive = body.enabled === true;
+      renderAudioStatus();
       press('live-audio', reactive);
       press('toggle-audio', reactive);
       select('toggle-audio').textContent = reactive ? 'Áudio reativo: ligado' : 'Áudio reativo: desligado';
@@ -197,7 +220,10 @@ channel.onmessage = ({ data }) => {
   if (command) send({ type: 'display', command, replay: true });
   if (reactive) channel.postMessage({ type: 'spectrum', bands });
 };
-setInterval(() => send({ type: 'heartbeat', now: Date.now(), state: running ? 'PRESENTING' : 'DISCONNECTED' }), 1000);
+setInterval(() => {
+  renderOutputStatus();
+  send({ type: 'heartbeat', now: Date.now(), state: running && presenting ? 'PRESENTING' : 'DISCONNECTED' });
+}, 1000);
 
 select('theme-grid').replaceChildren(...themes.map(theme => {
   const button = document.createElement('button');
@@ -221,7 +247,8 @@ select('sim-songs').replaceChildren(...SAMPLE_SONGS.map((song, index) => {
   return button;
 }));
 select('state-badge').textContent = 'Modo web';
-select('sum-telao').textContent = 'Telão: navegador';
+renderOutputStatus();
+renderAudioStatus();
 select('bg-current').textContent = findBackground(BUILTIN_BACKGROUNDS, graphics.background).name;
 press('toggle-graphics', true);
 select('toggle-graphics').textContent = 'Fundo animado: ligado';
@@ -235,6 +262,7 @@ preview.hidden = false;
 select('preview-lite').addEventListener('click', updatePreview);
 select('open-projection').addEventListener('click', () => {
   controlProjection('sim/start', {});
-  const opened = window.open(boot(), 'lumina-telao-' + id, 'popup,width=1280,height=720');
-  if (!opened) select('live-status').textContent = 'Permita pop-ups neste site para abrir o telão em outra janela.';
+  projectionWindow = window.open(boot(), 'lumina-telao-' + id, 'popup,width=1280,height=720');
+  renderOutputStatus();
+  if (!projectionWindow) select('live-status').textContent = 'Permita pop-ups neste site para abrir o telão em outra janela.';
 });
