@@ -155,3 +155,10 @@ document.querySelector('#panel-exit')?.addEventListener('click', () => {
   release();
   status.textContent = 'Escolha uma fonte para iniciar.';
 });
+
+document.querySelector<HTMLElement>('#join-projection')!.hidden = false;
+document.querySelector('#join-form')!.addEventListener('submit', event => {
+  event.preventDefault();
+  const input = document.querySelector<HTMLInputElement>('#join-code')!;
+  window.open('/renderer/?ponte=1#codigo=' + input.value.toLowerCase(), '_blank', 'noopener');
+});

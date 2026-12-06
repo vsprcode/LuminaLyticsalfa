@@ -1445,4 +1445,5 @@ if (web) {
   void import('./web.ts').then(module => { webControl = module.controlProjection; });
 } else {
   socket.start();
+  void import('./local-projection-link.ts');
 }

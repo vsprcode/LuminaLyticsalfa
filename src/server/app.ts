@@ -1276,7 +1276,11 @@ export class App {
       'Referrer-Policy': 'no-referrer',
       'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable',
     };
-    if (ext === '.html') headers['Content-Security-Policy'] = CSP;
+    if (ext === '.html') {
+      headers['Content-Security-Policy'] = file === join(root, 'dashboard/index.html')
+        ? CSP.replace("connect-src 'self'", "connect-src 'self' https://0.peerjs.com wss://0.peerjs.com")
+        : CSP;
+    }
     res.writeHead(200, headers);
     createReadStream(file).pipe(res);
   }

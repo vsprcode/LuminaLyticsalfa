@@ -445,7 +445,31 @@ const socket = new ReconnectingSocket(socketUrl(`role=renderer${preview ? '&prev
 if (web) {
   const id = params.get('session');
   connEl.title = 'Conexão com o painel web';
-  if (id) {
+  if (params.has('ponte')) {
+    void import('../shared/projection-link.ts').then(async ({ pairingCodePattern, watchProjection }) => {
+      const notice = document.createElement('p');
+      notice.className = 'projection-link-status';
+      notice.setAttribute('role', 'status');
+      document.body.append(notice);
+      const code = new URLSearchParams(location.hash.slice(1)).get('codigo') ?? '';
+      if (!pairingCodePattern.test(code)) {
+        notice.textContent = 'Abra o link com um código válido, gerado no painel local.';
+        return;
+      }
+      const stop = await watchProjection(code, handleMessage, value => {
+        connEl.dataset.state = value === 'connected' ? 'ok' : 'down';
+        notice.hidden = value === 'connected';
+        notice.textContent = value === 'connecting' ? 'Pareando com o Lumina local…' : 'Sinal interrompido. Reconectando…';
+        if (value !== 'connected') {
+          lastSeq = 0;
+          stage.clear(0);
+          stageEl.dataset.mode = 'clear';
+          setBackgroundVisible(false);
+        }
+      });
+      window.addEventListener('pagehide', stop, { once: true });
+    });
+  } else if (id) {
     const channel = new BroadcastChannel('lumina-projection-' + id);
     channel.onmessage = ({ data }: MessageEvent<ServerMessage | { type: 'spectrum'; bands: Float32Array | null }>) => {
       if (data.type === 'spectrum') {

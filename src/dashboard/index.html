@@ -391,6 +391,21 @@
         </section>
       </div>
       <div id="conexao" class="workspace-view" aria-label="Conexão" hidden>
+        <section class="card" id="pair-projection" hidden>
+          <h2>Telão online de testes</h2>
+          <p class="hint">Mantenha este painel aberto para acompanhar a troca de slides do Holyrics.</p>
+          <button type="button" id="pair-start">Gerar código</button>
+          <p id="pair-status" role="status">Gere um código temporário para compartilhar a projeção.</p>
+          <p><code id="pair-code"></code></p>
+          <a id="pair-link" target="_blank" rel="noopener noreferrer" hidden>Abrir telão pareado</a>
+        </section>
+        <section class="card" id="join-projection" hidden>
+          <h2>Receber letras do Holyrics</h2>
+          <form id="join-form">
+            <label>Código gerado no Lumina local <input id="join-code" autocomplete="off" spellcheck="false" required minlength="32" maxlength="32" pattern="[a-fA-F0-9]{32}"></label>
+            <button type="submit" class="primary">Parear telão</button>
+          </form>
+        </section>
         <section class="card" aria-labelledby="h-conn">
           <h2 id="h-conn">Conexão com o Holyrics</h2>
           <form id="connect-form" class="form" autocomplete="off">

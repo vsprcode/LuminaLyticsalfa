@@ -425,3 +425,8 @@ body.is-idle {
 .stage--rough .block {
   filter: url(#lumina-text-rough);
 }
+
+.projection-link-status {
+  position:fixed; z-index:20; top:1rem; left:1rem; margin:0;
+  padding:.65rem 1rem; border-radius:8px; color:white; background:#162237;
+}
