@@ -6,8 +6,21 @@ const root = resolve(import.meta.dirname, 'src');
 
 // Front-end multipágina: painel de diagnóstico + janela de projeção.
 // Tudo é empacotado localmente (GSAP incluso): nenhuma requisição externa em tempo de execução.
-export default defineConfig({
-  plugins: [tailwindcss()],
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    tailwindcss(),
+    {
+      name: 'lumina-web-dashboard',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html, { path }) {
+          return mode === 'web' && path === '/dashboard/index.html'
+            ? html.replace('src="./main.ts"', 'src="./web.ts"')
+            : html;
+        },
+      },
+    },
+  ],
   root,
   base: '/',
   publicDir: false,
@@ -28,4 +41,4 @@ export default defineConfig({
     environment: 'node',
     testTimeout: 20000,
   },
-});
+}));

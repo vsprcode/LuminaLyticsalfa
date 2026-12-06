@@ -1,0 +1,13 @@
+#audio { grid-template-columns:minmax(0,1100px); }
+.web-audio-controls { display:flex; align-items:end; flex-wrap:wrap; gap:12px; }
+.web-audio-controls label { min-width:0; }
+.web-audio-controls input { display:block; }
+#spectrum-figure {
+  display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:8px; margin:16px 0; color:var(--muted);
+}
+.spectrum-frequencies { display:flex; flex-direction:column; justify-content:space-between; font-size:12px; }
+#spectrum { width:100%; height:clamp(180px,36vh,440px); background:#0b1020; border-radius:8px; }
+#spectrum-figure figcaption { grid-column:2; font-size:12px; }
+#spectrum-figure:fullscreen { align-content:center; padding:5vw; color:white; background:#0b1020; }
+#spectrum-figure:fullscreen canvas { height:78vh; }
