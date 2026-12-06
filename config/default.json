@@ -1,0 +1,68 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 4777
+  },
+  "holyrics": {
+    "host": "127.0.0.1",
+    "port": 8091,
+    "pollIntervalMs": 50,
+    "requestTimeoutMs": 800,
+    "maxBackoffMs": 3000,
+    "failureThreshold": 3,
+    "pollModifiers": true,
+    "modifiersEveryNTicks": 2,
+    "fullRefreshMs": 5000,
+    "screenBridge": {
+      "enabled": false,
+      "unhideDelayMs": 500,
+      "retryMs": 3000
+    }
+  },
+  "display": {
+    "staleClearMs": 6000,
+    "heartbeatMs": 1000,
+    "reanimateIdenticalText": false,
+    "animation": {
+      "durationMs": 450,
+      "staggerMs": 60,
+      "exitMs": 160,
+      "preset": "auto",
+      "granularity": "word",
+      "wordStaggerMs": 35,
+      "charStaggerMs": 18,
+      "maxSpreadMs": 900,
+      "exitPreset": "match",
+      "transition": "overlap",
+      "overlap": 1,
+      "intensity": 1,
+      "varyByLength": true
+    },
+    "typography": {
+      "lineBreaks": "auto",
+      "emphasis": false,
+      "maxEmphasis": 2,
+      "minScore": 6,
+      "targetChars": 24,
+      "alwaysEmphasize": [],
+      "neverEmphasize": [],
+      "extraLayouts": ["asymmetric", "blocks"]
+    },
+    "graphics": {
+      "enabled": true,
+      "background": "violeta",
+      "quality": "auto",
+      "speed": 1,
+      "scrim": 0.5
+    }
+  },
+  "simulator": {
+    "port": 18091
+  },
+  "projection": {
+    "lan": false
+  },
+  "theme": {
+    "id": "elegante"
+  }
+}

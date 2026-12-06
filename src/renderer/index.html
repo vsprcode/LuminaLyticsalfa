@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Lumina Lyrics · Telão</title>
+  </head>
+  <body>
+    <main id="stage" class="stage" data-mode="clear" aria-live="off">
+      <canvas id="bg" class="bg" aria-hidden="true"></canvas>
+    </main>
+    <div id="controls" class="controls">
+      <span id="conn" class="conn" data-state="down" title="Conexão com o servidor local"></span>
+      <button id="fullscreen" type="button">Tela cheia (F)</button>
+    </div>
+    <button id="audio-btn" class="audio-btn" type="button" hidden>Ativar áudio</button>
+    <div id="hud" class="hud" hidden></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

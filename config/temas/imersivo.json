@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "imersivo",
+  "name": "Imersivo",
+  "version": 2,
+  "description": "Partículas e iluminação dinâmica.",
+  "colors": {
+    "background": "#07070c",
+    "primary": "#26244a",
+    "secondary": "#3a2f6b",
+    "text": "#ffffff",
+    "accent": "#b9b2ff"
+  },
+  "typography": {
+    "fontFamily": "geometrica",
+    "fontWeight": 700,
+    "fontScale": 1,
+    "letterSpacing": 0,
+    "lineBreaks": "auto",
+    "layouts": []
+  },
+  "motion": {
+    "entry": "auto",
+    "granularity": "word",
+    "exit": "match",
+    "transition": "overlap",
+    "intensity": 1.3,
+    "speed": 1.1
+  },
+  "graphics": {
+    "background": "palco",
+    "intensity": 1.2,
+    "look": {}
+  },
+  "audio": {
+    "focus": "bateria",
+    "intensity": 1.3,
+    "bass": {
+      "style": "equalizador",
+      "color": "#b9b2ff",
+      "y": 0.18
+    }
+  }
+}

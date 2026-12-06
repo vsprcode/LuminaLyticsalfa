@@ -1,0 +1,59 @@
+{
+  "indexVersion": 1,
+  "pathBase": "repository-root",
+  "name": "Lumina Lyrics",
+  "language": "pt-BR",
+  "purpose": "Projetar letras animadas de músicas acompanhando o slide ativo no Holyrics.",
+  "packageManifest": "package.json",
+  "entrypoints": {
+    "terminal": "src/server/main.ts",
+    "desktop": "src/desktop/main.ts",
+    "bootstrap": "src/server/bootstrap.ts",
+    "dashboard": "src/dashboard/main.ts",
+    "projection": "src/renderer/main.ts",
+    "simulator": "src/integrations/simulator/simulator-controller.ts"
+  },
+  "contracts": {
+    "websocket": "src/shared/protocol.ts",
+    "desktopIpc": "src/shared/desktop-api.ts",
+    "httpControl": "src/server/app.ts",
+    "presentationState": "src/core/state-machine.ts",
+    "holyricsHttp": "src/integrations/holyrics/api-client.ts",
+    "screenBridge": "src/integrations/holyrics/screen-bridge.ts",
+    "theme": "src/engines/themes/schema.ts",
+    "configuration": "src/server/config.ts"
+  },
+  "resources": {
+    "defaults": "config/default.json",
+    "themePresets": "themes/temas",
+    "backgroundCatalog": "themes/fundos.json",
+    "builtinFonts": "themes/fonts"
+  },
+  "validation": {
+    "scripts": [
+      "typecheck",
+      "test",
+      "build"
+    ],
+    "testDirectory": "tests",
+    "simulatedRun": "npm start -- --sim",
+    "simulatedRunPrerequisite": "npm run build",
+    "hardwareValidation": "ROADMAP.md"
+  },
+  "uiCatalog": {
+    "stories": "src/dashboard/ui/painel.stories.ts",
+    "configuration": ".storybook/main.ts",
+    "guide": "docs/storybook.md"
+  },
+  "documentation": {
+    "overview": "README.md",
+    "architecture": "docs/arquitetura.md",
+    "windowsSetup": "docs/INSTALACAO.md",
+    "integration": "docs/integracao-holyrics.md",
+    "security": "docs/seguranca.md",
+    "themeAuthoring": "themes/README.md",
+    "designDecisions": "docs/decisions",
+    "phaseHistory": "docs/phases",
+    "interfaceReview": "docs/revisao-design.md"
+  }
+}

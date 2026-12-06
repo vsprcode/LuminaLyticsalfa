@@ -1,0 +1,16 @@
+node_modules/
+dist/
+# Configuração local: contém o token do Holyrics e a chave do gatilho. Nunca versionar.
+config/local.json
+logs/
+*.log
+docs/validation/raw/
+dist-desktop/
+# Instaladores gerados (npm run dist)
+release/
+storybook-static/
+
+.vercel/
+.env*
+.DS_Store
+config/desktop.json

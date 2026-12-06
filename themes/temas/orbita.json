@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "orbita",
+  "name": "Órbita",
+  "version": 1,
+  "description": "Azul, violeta e iluminação atmosférica.",
+  "colors": {
+    "background": "#080b19",
+    "primary": "#5865d8",
+    "secondary": "#873bc4",
+    "text": "#ffffff",
+    "accent": "#b9c2ff"
+  },
+  "typography": {
+    "fontFamily": "sistema",
+    "fontWeight": 700,
+    "fontScale": 1,
+    "letterSpacing": 0
+  },
+  "motion": {
+    "entry": "auto",
+    "granularity": "word",
+    "exit": "match",
+    "transition": "overlap",
+    "intensity": 1,
+    "speed": 1
+  },
+  "graphics": {
+    "background": "violeta",
+    "intensity": 1,
+    "look": {
+      "surface": {
+        "camera": 0.4,
+        "blur": 0.3
+      },
+      "lighting": {
+        "ambientColor": "#5865d8",
+        "ambient": 0.03,
+        "radialColor": "#873bc4",
+        "radial": 0.16,
+        "radialX": 0.5,
+        "radialY": 0.55,
+        "radialRadius": 0.6,
+        "pulse": 0.1,
+        "pulsePeriod": 9,
+        "reactive": 0.6
+      },
+      "highlight": {
+        "color": "#b9c2ff",
+        "glow": 0.5
+      }
+    }
+  },
+  "audio": {
+    "focus": "bateria",
+    "intensity": 1,
+    "bass": {
+      "style": "gravitacional",
+      "color": "#9aa6ff",
+      "y": 0.5
+    }
+  }
+}

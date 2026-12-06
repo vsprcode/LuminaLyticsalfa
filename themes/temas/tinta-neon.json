@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "tinta-neon",
+  "name": "Tinta neon",
+  "version": 3,
+  "description": "Arte de tinta que reage ao instrumento. Sem partículas: o fundo é o próprio bass.",
+  "colors": {
+    "background": "#0e1420",
+    "primary": "#16c0d8",
+    "secondary": "#e81f74",
+    "text": "#ffffff",
+    "accent": "#ffd23f"
+  },
+  "typography": {
+    "fontFamily": "tinta",
+    "fontWeight": 800,
+    "fontScale": 1.05,
+    "letterSpacing": 0.01,
+    "lineBreaks": "auto",
+    "texture": {
+      "grain": 0.4,
+      "rough": 0.2,
+      "blend": "soft-light"
+    }
+  },
+  "motion": {
+    "entry": "tracking-in",
+    "granularity": "word",
+    "exit": "match",
+    "transition": "overlap",
+    "intensity": 1,
+    "speed": 1
+  },
+  "graphics": {
+    "background": "tinta-neon",
+    "intensity": 1
+  },
+  "audio": {
+    "focus": "bateria",
+    "intensity": 1.2,
+    "bass": {
+      "style": "equalizador",
+      "color": "#16c0d8",
+      "y": 0.12
+    }
+  }
+}

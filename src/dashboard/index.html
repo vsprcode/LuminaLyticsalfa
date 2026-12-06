@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="../../assets/lumina-simbolo.svg?no-inline" />
+    <title>Lumina Lyrics · Painel do operador</title>
+  </head>
+  <body>
+    <dialog id="welcome" aria-label="Boas-vindas ao Lumina Lyrics">
+      <div class="welcome-waves" aria-hidden="true"></div>
+      <div class="welcome-center">
+        <img src="../../assets/lumina-simbolo.svg?no-inline" width="82" height="82" alt="Lumina Lyrics" />
+        <div class="welcome-name" aria-hidden="true">Lumina <span>Lyrics</span></div>
+        <button type="button" id="welcome-start" autofocus>Iniciar</button>
+      </div>
+    </dialog>
+    <aside class="rail">
+      <div class="identity">
+        <img src="../../assets/lumina-simbolo.svg?no-inline" width="42" height="42" alt="" />
+        <div>
+          <strong class="brand-name">Lumina</strong>
+          <span>Lyrics</span>
+        </div>
+      </div>
+      <button type="button" class="menu-trigger" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+      </button>
+      <nav aria-label="Navegação do painel">
+        <a href="#operacao">
+          <span class="glyph glyph--sliders-horizontal" aria-hidden="true"></span>
+          <span>Mesa de projeção</span>
+        </a>
+        <a href="#aparencia">
+          <span class="glyph glyph--palette" aria-hidden="true"></span>
+          <span>Aparência</span>
+        </a>
+        <a href="#audio">
+          <span class="glyph glyph--audio-lines" aria-hidden="true"></span>
+          <span>Áudio</span>
+        </a>
+        <a href="#conexao">
+          <span class="glyph glyph--plug-zap" aria-hidden="true"></span>
+          <span>Conexão</span>
+        </a>
+        <a href="#simulador">
+          <span class="glyph glyph--circle-play" aria-hidden="true"></span>
+          <span>Simulador</span>
+        </a>
+        <a href="#diagnostico">
+          <span class="glyph glyph--activity" aria-hidden="true"></span>
+          <span>Diagnóstico</span>
+        </a>
+      </nav>
+      <div class="rail-footer">
+        <button type="button" id="panel-dark" aria-pressed="false">
+          <span class="glyph glyph--moon" aria-hidden="true"></span>Tema escuro
+        </button>
+        <button type="button" id="panel-exit">
+          <span class="glyph glyph--exit" aria-hidden="true"></span>Sair
+        </button>
+      </div>
+    </aside>
+    <dialog id="mobile-menu" aria-label="Menu do painel" data-lenis-prevent>
+      <button type="button" class="menu-close" aria-label="Fechar menu" autofocus></button>
+    </dialog>
+    <main class="workspace">
+      <header class="workspace-head">
+        <div>
+          <span class="workspace-label">Painel do operador</span>
+          <h1 id="view-title" tabindex="-1">Mesa de projeção</h1>
+        </div>
+        <button type="button" id="open-projection" data-action="primary">Abrir telão</button>
+      </header>
+      <div id="live-banner" class="live-banner" role="status" hidden></div>
+      <div id="operacao" class="workspace-view" aria-label="Mesa de projeção">
+        <section class="card stage-card">
+          <header class="card-heading">
+            <h2 id="h-proj">Prévia do telão</h2>
+            <div class="top__status">
+              <span
+                id="ws-indicator"
+                class="dot"
+                data-state="down"
+                title="Conexão do painel com o servidor local"
+              ></span>
+              <span id="state-badge" class="badge" data-state="DISCONNECTED">Desconectado</span>
+              <span id="mode-badge" class="badge badge--sim" hidden>Simulação</span>
+            </div>
+          </header>
+          <div class="preview">
+            <iframe id="preview" title="Pré-visualização da projeção" src="/renderer/?preview=1"></iframe>
+          </div>
+          <div class="stage-meta">
+            <div>
+              <strong id="now-song">Aguardando apresentação</strong>
+              <span id="now-slide"></span>
+            </div>
+            <div class="transport" id="transport" hidden>
+              <button type="button" data-sim='{"action":"previous"}'><span class="glyph glyph--chevron-left" aria-hidden="true"></span> Anterior</button>
+              <button type="button" data-sim='{"action":"next"}'>Próximo <span class="glyph glyph--chevron-right" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <details class="preview-opts">
+            <summary>Opções da prévia</summary>
+            <div class="row">
+              <button
+                type="button"
+                id="preview-lite"
+                class="switch"
+                aria-pressed="false"
+                title="A prévia usa o mesmo motor do telão (qualidade baixa, até 30 quadros por segundo). Leve = gradiente parado."
+              >
+                Prévia leve: desligada
+              </button>
+              <span class="hint" id="preview-hint">Se o PC sofrer, ligue a prévia leve.</span>
+            </div>
+          </details>
+        </section>
+        <section class="card live-deck">
+          <h2 id="h-ctrl">Controles ao vivo</h2>
+          <div class="control control--live">
+            <div class="live-grid">
+              <button
+                type="button"
+                id="live-emergency"
+                class="live-emergency"
+                aria-pressed="false"
+                title="Fundo preto e letra branca simples, sem efeitos"
+              >
+                <span class="glyph glyph--octagon-alert" aria-hidden="true"></span>
+                Emergência
+              </button>
+              <button
+                type="button"
+                id="live-pause"
+                aria-pressed="false"
+                title="Congela fundo, partículas e bass; a letra entra sem animação"
+              >
+                <span class="glyph glyph--pause" aria-hidden="true"></span>
+                Pausar efeitos
+              </button>
+              <button
+                type="button"
+                id="live-audio"
+                aria-pressed="false"
+                title="Ativar ou desativar os efeitos que reagem ao som"
+              >
+                <span class="glyph glyph--audio-lines" aria-hidden="true"></span>
+                Áudio reativo
+              </button>
+              <button type="button" id="live-hide" aria-pressed="false" title="Some só a letra; o fundo continua">
+                <span class="glyph glyph--eye-off" aria-hidden="true"></span>
+                Ocultar letra
+              </button>
+              <button type="button" id="live-black" aria-pressed="false" title="Tudo preto, letra e fundo">
+                <span class="glyph glyph--monitor" aria-hidden="true"></span>
+                Tela preta
+              </button>
+              <button
+                type="button"
+                id="live-holyrics"
+                aria-pressed="false"
+                title="Desliga a ponte e deixa o Holyrics com o telão (inclusive nas músicas); o motor fica apagado por baixo"
+              >
+                <span class="glyph glyph--undo-2" aria-hidden="true"></span>
+                <span id="live-holyrics-label">Voltar ao Holyrics</span>
+              </button>
+            </div>
+            <p class="hint" id="live-status" role="status">Tudo normal.</p>
+          </div>
+        </section>
+        <section class="card signal-bank">
+          <h2>Estado do sistema</h2>
+          <ul class="summary" id="summary" aria-label="Resumo">
+            <li class="sum" id="sum-holyrics" data-state="off">Holyrics: —</li>
+            <li class="sum" id="sum-telao" data-state="off">Telão: —</li>
+            <li class="sum" id="sum-tema" data-state="off">Tema: —</li>
+            <li class="sum" id="sum-audio" data-state="off">Áudio: —</li>
+            <li class="sum" id="sum-fps" data-state="off">FPS: —</li>
+            <li class="sum" id="sum-lat" data-state="off">Latência: —</li>
+          </ul>
+        </section>
+      </div>
+      <div id="aparencia" class="workspace-view" aria-label="Aparência" hidden>
+        <section class="card">
+          <h2>Tema e fundo</h2>
+          <div class="control">
+            <details class="picker" id="theme-picker">
+              <summary>
+                <span class="control-title" id="theme-title">Tema:</span>
+                <span class="picker-current" id="theme-current">—</span>
+              </summary>
+              <div class="bg-grid" id="theme-grid" role="radiogroup" aria-labelledby="theme-title"></div>
+            </details>
+            <p class="hint" id="theme-status">
+              Um tema muda tudo: cores, letra, fundo, luz, partículas, animações e o bass.
+            </p>
+            <button type="button" id="open-theme-manager">Gerenciar temas…</button>
+          </div>
+          <div class="control">
+            <details class="picker" id="bg-picker">
+              <summary>
+                <span class="control-title" id="bg-title">Fundo do telão:</span>
+                <span class="picker-current" id="bg-current">—</span>
+              </summary>
+              <div class="bg-grid" id="bg-grid" role="radiogroup" aria-labelledby="bg-title"></div>
+              <p class="hint">
+                Clique para trocar no telão (liga o fundo animado). Passe o mouse para ver em movimento.
+              </p>
+            </details>
+          </div>
+          <div class="control">
+            <button type="button" id="toggle-graphics" class="switch" aria-pressed="false">
+              Fundo animado: desligado
+            </button>
+            <p class="hint" id="graphics-status" role="status">Fundo animado: desligado.</p>
+          </div>
+          <div class="control">
+            <button type="button" id="toggle-emphasis" class="switch" aria-pressed="false">
+              Destaque: desligado
+            </button>
+            <p class="hint">Palavras de destaque maiores e mais fortes na letra.</p>
+          </div>
+          <div class="control">
+            <button
+              type="button"
+              id="replay-motion"
+              title="Repete a animação de entrada da letra que está no telão"
+            >
+              Reanimar letra
+            </button>
+            <p class="hint">Repete a entrada da letra que está no telão.</p>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="h-anim">
+          <h2 id="h-anim">Animações</h2>
+          <div class="anim-grid">
+            <label class="anim-wide">
+              Animação da letra
+              <select id="an-entry"></select>
+            </label>
+            <div class="anim-field">
+              <div class="anim-head">
+                <label for="an-speed">
+                  Velocidade
+                  <strong id="an-speed-val">1×</strong>
+                </label>
+                <button
+                  type="button"
+                  class="te-reset"
+                  id="an-speed-reset"
+                  title="Voltar à do tema"
+                  aria-label="Velocidade: voltar à do tema"
+                >
+                </button>
+              </div>
+              <input type="range" id="an-speed" min="0.5" max="2" step="0.05" />
+            </div>
+            <div class="anim-field">
+              <div class="anim-head">
+                <label for="an-intensity">
+                  Intensidade
+                  <strong id="an-intensity-val">1×</strong>
+                </label>
+                <button
+                  type="button"
+                  class="te-reset"
+                  id="an-intensity-reset"
+                  title="Voltar à do tema"
+                  aria-label="Intensidade: voltar à do tema"
+                >
+                </button>
+              </div>
+              <input type="range" id="an-intensity" min="0" max="2" step="0.05" />
+            </div>
+            <div class="anim-field">
+              <div class="anim-head"><label for="an-rotation">Troca automática</label></div>
+              <select id="an-rotation">
+                <option value="verso">A cada verso</option>
+                <option value="musica">A cada música</option>
+              </select>
+            </div>
+            <div class="anim-toggles">
+              <button type="button" id="an-animate" class="switch" aria-pressed="true">
+                Letra animada: ligada
+              </button>
+              <button
+                type="button"
+                id="an-heavy"
+                class="switch"
+                aria-pressed="false"
+                title="Tira desfoque e espaçamento animado (mais leves para PC fraco)"
+              >
+                Evitar efeitos pesados: desligado
+              </button>
+            </div>
+          </div>
+          <details class="anim-pool" id="an-pool-box">
+            <summary id="an-pool-title">Animações no sorteio</summary>
+            <p class="hint">
+              Valem quando a animação é "Automática". O botão de reprodução mostra a animação só na prévia (o telão não muda).
+            </p>
+            <ul id="an-pool"></ul>
+          </details>
+          <p class="hint" id="an-status" role="status">—</p>
+        </section>
+      </div>
+      <div id="audio" class="workspace-view" aria-label="Áudio" hidden>
+        <section class="card">
+          <h2>Captura e reação</h2>
+          <div class="control control--audio">
+            <button type="button" id="toggle-audio" class="switch" aria-pressed="false">
+              Áudio reativo: desligado
+            </button>
+            <p class="hint" id="audio-status" role="status">
+              O visual reage à música. Só escuta: não altera o som.
+            </p>
+            <label class="audio-field">
+              Fonte de áudio
+              <select id="audio-source"></select>
+            </label>
+            <label class="audio-field">
+              Foco (a que o visual reage)
+              <select id="audio-focus">
+                <option value="bateria">Bateria (bumbo) — batidas secas e precisas</option>
+                <option value="baixo">Baixo (contrabaixo) — acompanha as notas graves</option>
+                <option value="guitarra">Guitarra (médios) — a voz também move</option>
+              </select>
+            </label>
+            <div class="audio-meter" aria-label="Medidor de áudio">
+              <span class="meter-label"><strong>Foco</strong></span>
+              <span class="meter meter--focus"><span id="m-drive"></span></span>
+              <span class="meter-label">Graves</span>
+              <span class="meter"><span id="m-bass"></span></span>
+              <span class="meter-label">Médios</span>
+              <span class="meter"><span id="m-mid"></span></span>
+              <span class="meter-label">Agudos</span>
+              <span class="meter"><span id="m-treble"></span></span>
+              <span class="beat-dot" id="m-beat" title="Batida"></span>
+              <span class="hint" id="m-info">—</span>
+            </div>
+            <div class="audio-sliders">
+              <label>
+                Sensibilidade
+                <input type="range" id="a-sensitivity" min="0.5" max="2" step="0.05" />
+              </label>
+              <label>
+                Intensidade
+                <input type="range" id="a-intensity" min="0" max="2" step="0.05" />
+              </label>
+              <label>
+                Suavização
+                <input type="range" id="a-smoothing" min="0" max="1" step="0.05" />
+              </label>
+              <label>
+                Limite de reação
+                <input type="range" id="a-limit" min="0" max="1" step="0.05" />
+              </label>
+            </div>
+            <div class="text-pulse">
+              <button type="button" id="toggle-textpulse" class="switch" aria-pressed="false">
+                Pulso da letra: desligado
+              </button>
+              <label>
+                Força
+                <input type="range" id="a-textpulse" min="0" max="1" step="0.05" />
+                <span id="a-textpulse-val">—</span>
+              </label>
+            </div>
+            <p class="hint">
+              A letra cresce de leve na batida do foco (padrão bem mínimo). Não pulsa na entrada da letra.
+            </p>
+            <button type="button" id="toggle-bassline" class="switch" aria-pressed="false">Bass: desligado</button>
+            <label class="audio-field">
+              Estilo do bass
+              <select id="bass-style">
+                <option value="linha">Linha — pulsa com o foco</option>
+                <option value="ondas">Ondas — fios de seda atravessando o telão</option>
+                <option value="equalizador">Equalizador — barras espelhadas</option>
+                <option value="gravitacional">Gravitacional — anéis caindo para o centro</option>
+                <option value="cardiaco">Cardíaco — monitor de batimentos</option>
+              </select>
+            </label>
+            <p class="hint">
+              Reage ao foco escolhido (só com o áudio reativo ligado). Cada tema traz um estilo; dá para trocar
+              aqui.
+            </p>
+          </div>
+        </section>
+      </div>
+      <div id="conexao" class="workspace-view" aria-label="Conexão" hidden>
+        <section class="card" aria-labelledby="h-conn">
+          <h2 id="h-conn">Conexão com o Holyrics</h2>
+          <form id="connect-form" class="form" autocomplete="off">
+            <label>
+              Endereço (IP ou nome)
+              <input id="host" name="host" required spellcheck="false" placeholder="127.0.0.1" />
+            </label>
+            <label>
+              Porta
+              <input id="port" name="port" type="number" min="1" max="65535" required />
+            </label>
+            <label class="form__wide">
+              Token (API Server › gerenciar permissões)
+              <input
+                id="token"
+                name="token"
+                type="password"
+                spellcheck="false"
+                autocomplete="off"
+                placeholder=""
+              />
+            </label>
+            <p class="hint form__wide">
+              Porta 8091 é o valor do exemplo na documentação oficial; confirme em
+              <em>Arquivo › Configurações › API Server</em>
+              .
+              <span id="token-hint">O token fica salvo só neste computador e nunca é enviado a esta página.</span>
+            </p>
+            <div class="form__actions form__wide">
+              <button type="submit" class="primary">Conectar</button>
+              <button type="button" id="disconnect">Desconectar</button>
+            </div>
+          </form>
+          <dl class="kv">
+            <dt>Indicador</dt>
+            <dd>
+              <span id="conn-dot" class="dot" data-state="down"></span>
+              <span id="conn-text">—</span>
+            </dd>
+            <dt>Último erro</dt>
+            <dd id="last-error">—</dd>
+            <dt>Versão do Holyrics</dt>
+            <dd id="version">—</dd>
+            <dt>Permissões do token</dt>
+            <dd id="permissions">—</dd>
+            <dt>F8/F9/F10 consultados</dt>
+            <dd id="modifiers-available">—</dd>
+          </dl>
+        </section>
+        <section class="card">
+          <h2>Saída de projeção</h2>
+          <span id="renderers"></span>
+          <p class="hint">
+            Arraste a janela para o monitor do telão e pressione F (ou clique duas vezes) para tela cheia.
+          </p>
+          <dl class="kv">
+            <dt>Dispositivo de saída</dt>
+            <dd id="output-info">—</dd>
+          </dl>
+          <label class="app-display" id="app-display" hidden>
+            Monitor do telão
+            <select id="app-display-select"></select>
+          </label>
+          <div class="app-prefs" id="app-prefs" hidden>
+            <label>
+              <input type="checkbox" id="app-start-min" />
+              Abrir com o painel minimizado (o telão abre normalmente)
+            </label>
+            <p class="hint" id="app-data"></p>
+          </div>
+          <p class="hint output-warn" id="output-warn" role="status" hidden></p>
+          <div class="lan" id="lan-box" hidden>
+            <div
+              class="lan-qr"
+              id="lan-qr"
+              role="img"
+              aria-label="QR code do endereço da projeção para o celular"
+            ></div>
+            <div class="lan-text">
+              <p>
+                <strong>Celular como telão</strong>
+                (mesma rede Wi-Fi): aponte a câmera do celular para o QR code.
+              </p>
+              <p class="hint">
+                Endereço:
+                <span id="lan-url" class="mono"></span>
+              </p>
+              <p class="hint" id="lan-others" hidden></p>
+              <p class="hint">
+                O código muda sempre que o servidor reinicia. Não compartilhe: ele dá acesso à projeção.
+              </p>
+            </div>
+          </div>
+          <div class="control">
+            <button type="button" id="toggle-bridge" class="switch" aria-pressed="false">
+              Ponte automática: desligada
+            </button>
+            <p class="hint" id="bridge-status" role="status">
+              Música no ar: o motor oculta o Holyrics. Resto do culto: o Holyrics volta.
+            </p>
+            <p class="hint">Se o telão ficar vazio: desmarque "Ocultar tela" no Holyrics.</p>
+          </div>
+        </section>
+      </div>
+      <div id="simulador" class="workspace-view" aria-label="Simulador" hidden>
+        <section class="card" aria-labelledby="h-sim">
+          <h2 id="h-sim">Modo de simulação</h2>
+          <p class="hint">
+            Imita o subconjunto documentado da API do Holyrics. Resultados aqui
+            <strong>não</strong>
+            validam a integração real.
+          </p>
+          <div class="row">
+            <button type="button" id="sim-start">Iniciar simulação</button>
+            <button type="button" id="sim-stop">Parar simulação</button>
+          </div>
+          <fieldset id="sim-controls" disabled>
+            <legend>Operador simulado</legend>
+            <div class="buttons">
+              <button type="button" data-sim='{"action":"previous"}'><span class="glyph glyph--chevron-left" aria-hidden="true"></span> Anterior</button>
+              <button type="button" data-sim='{"action":"next"}'>Próximo <span class="glyph glyph--chevron-right" aria-hidden="true"></span></button>
+              <button type="button" data-sim='{"action":"nextSong"}'>Trocar música</button>
+              <button type="button" data-sim='{"action":"close"}'>Encerrar apresentação</button>
+              <button type="button" data-sim='{"action":"toggle","key":"f8"}'>F8 papel de parede</button>
+              <button type="button" data-sim='{"action":"toggle","key":"f9"}'>F9 tela vazia</button>
+              <button type="button" data-sim='{"action":"toggle","key":"f10"}'>F10 tela preta</button>
+              <button type="button" data-sim='{"action":"burst","count":20,"intervalMs":40}'>
+                Troca rápida (20 × 40 ms)
+              </button>
+              <button type="button" data-sim='{"action":"autoplay","intervalMs":3000}'>Auto a cada 3 s</button>
+              <button type="button" data-sim='{"action":"autoplay","intervalMs":0}'>Parar auto</button>
+            </div>
+            <div class="songs" id="sim-songs"></div>
+          </fieldset>
+          <fieldset id="sim-faults" disabled>
+            <legend>Falhas de comunicação</legend>
+            <label>
+              <input type="checkbox" data-fault="offline" />
+              Holyrics fora do ar
+            </label>
+            <label>
+              <input type="checkbox" data-fault="hang" />
+              Sem resposta (trava)
+            </label>
+            <label>
+              <input type="checkbox" data-fault="invalidJson" />
+              JSON inválido
+            </label>
+            <label>
+              <input type="checkbox" data-fault="invalidShape" />
+              Formato inesperado
+            </label>
+            <label>
+              Latência extra (ms)
+              <input type="number" id="fault-latency" min="0" max="10000" step="50" value="0" />
+            </label>
+          </fieldset>
+        </section>
+      </div>
+      <div id="diagnostico" class="workspace-view" aria-label="Diagnóstico" hidden>
+        <section class="card" aria-labelledby="h-pres">
+          <h2 id="h-pres">Apresentação</h2>
+          <dl class="kv">
+            <dt>Estado</dt>
+            <dd id="state">—</dd>
+            <dt>Tipo / nome</dt>
+            <dd id="pres-name">—</dd>
+            <dt>Slide</dt>
+            <dd id="pres-slide">—</dd>
+            <dt>slide_type</dt>
+            <dd id="pres-slide-type">—</dd>
+            <dt>Descrição do slide</dt>
+            <dd id="pres-desc">—</dd>
+            <dt>F8 · F9 · F10</dt>
+            <dd id="modifiers">—</dd>
+            <dt>Última atualização</dt>
+            <dd id="last-update">—</dd>
+            <dt>Tempo de resposta</dt>
+            <dd id="rtt">—</dd>
+            <dt>Carga no Holyrics</dt>
+            <dd id="load">—</dd>
+            <dt>Decisão de exibição</dt>
+            <dd id="decision">—</dd>
+          </dl>
+        </section>
+        <section class="card card--wide" aria-labelledby="h-text">
+          <h2 id="h-text">Texto</h2>
+          <div class="texts">
+            <figure>
+              <figcaption>Original recebido (cru)</figcaption>
+              <pre id="raw-text" class="text-box">—</pre>
+            </figure>
+            <figure>
+              <figcaption>Exibido no telão</figcaption>
+              <pre id="shown-text" class="text-box">—</pre>
+            </figure>
+          </div>
+          <p class="hint" id="typo-preview" role="status">Composição tipográfica: —</p>
+        </section>
+        <section class="card card--wide" aria-labelledby="h-metrics">
+          <h2 id="h-metrics">Desempenho</h2>
+          <div class="row">
+            <button type="button" id="metrics-reset">Zerar métricas</button>
+            <button type="button" id="metrics-export">Exportar JSON</button>
+            <span class="hint">
+              Tempos em ms. "Total interno" não inclui o tempo até a mudança ser detectada (intervalo de consulta).
+            </span>
+          </div>
+          <p id="metrics-verdict" class="verdict-summary" data-verdict="nodata" role="status">
+            Sem medições ainda.
+          </p>
+          <p class="hint">
+            Julgamento pelo P95 (95% das medições abaixo dele). FPS e quadros valem para o aparelho da projeção: a
+            meta de 60 FPS só é comprovada no PC da igreja.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Métrica</th>
+                  <th scope="col">n</th>
+                  <th scope="col">Média</th>
+                  <th scope="col">Mediana</th>
+                  <th scope="col">P95</th>
+                  <th scope="col">Pior</th>
+                  <th scope="col">Último</th>
+                  <th scope="col">Meta</th>
+                  <th scope="col">Situação</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card card--wide" aria-labelledby="h-log">
+          <h2 id="h-log">Histórico de eventos</h2>
+          <div class="row">
+            <label>
+              Mostrar
+              <select id="log-filter">
+                <option value="all">Tudo</option>
+                <option value="telao">Telão</option>
+                <option value="holyrics">Holyrics</option>
+                <option value="audio">Áudio</option>
+                <option value="problems">Avisos e erros</option>
+              </select>
+            </label>
+            <label>
+              <input type="checkbox" id="log-debug" />
+              Mostrar detalhes (cada comando de exibição)
+            </label>
+            <button type="button" id="log-export">Exportar histórico</button>
+            <button type="button" id="log-clear">Limpar visualização</button>
+          </div>
+          <p class="hint">
+            Também fica salvo no computador, na pasta
+            <span class="mono">logs/</span>
+            do motor (um arquivo por dia, últimos 14 dias). O token nunca aparece no histórico.
+          </p>
+          <ol id="log" class="log" aria-live="polite"></ol>
+        </section>
+        <section class="card" aria-labelledby="h-hook">
+          <h2 id="h-hook">Gatilho do Holyrics (opcional)</h2>
+          <p class="hint">
+            Um gatilho do Holyrics (receptor do tipo POST, ao exibir slide) pode chamar este endereço para
+            antecipar a consulta. O conteúdo enviado é ignorado; a letra continua vindo da API. Comportamento ainda
+            não validado com o Holyrics real.
+          </p>
+          <div class="row">
+            <input id="hook-url" readonly class="mono" aria-label="Endereço do gatilho" />
+            <button type="button" id="copy-hook">Copiar</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="theme-dialog" class="theme-dialog" aria-labelledby="td-title">
+      <header class="td-head">
+        <h2 id="td-title">Gerenciar temas</h2>
+        <button type="button" id="td-close" aria-label="Fechar">Fechar</button>
+      </header>
+      <div class="td-body">
+        <aside class="td-side">
+          <ul id="td-list" class="td-list" role="listbox" aria-label="Temas"></ul>
+          <div class="td-actions">
+            <button type="button" id="td-new">Novo</button>
+            <button type="button" id="td-duplicate">Duplicar</button>
+            <button type="button" id="td-export">Exportar</button>
+            <button type="button" id="td-import">Importar…</button>
+            <button type="button" id="td-restore">Restaurar original</button>
+            <button type="button" id="td-delete">Excluir</button>
+            <input type="file" id="td-file" accept=".json,application/json" hidden />
+          </div>
+          <p class="hint">
+            Temas de fábrica ficam protegidos: editar cria a sua versão (dá para restaurar). Os seus ficam em
+            <code>config/temas/</code>
+            .
+          </p>
+        </aside>
+        <section class="td-main">
+          <div class="td-controls">
+            <div id="te-root" class="te" aria-label="Editor visual do tema"></div>
+          </div>
+          <div class="td-right">
+            <div class="td-preview">
+              <canvas id="td-canvas"></canvas>
+              <div id="td-stage" class="td-stage" aria-label="Prévia da letra"></div>
+            </div>
+            <div class="row">
+              <button type="button" id="td-replay">Reanimar</button>
+              <span class="hint">
+                Prévia com o mesmo motor do telão.
+                <strong>O telão só muda com "Aplicar no telão".</strong>
+                O bass reage a uma música simulada.
+              </span>
+            </div>
+            <details class="td-advanced" id="td-advanced">
+              <summary>Avançado (texto do tema)</summary>
+              <textarea id="td-editor" class="td-editor" spellcheck="false" aria-label="Tema em JSON"></textarea>
+              <p class="hint">
+                Os controles escrevem aqui. Campos e valores aceitos:
+                <code>themes/README.md</code>
+                .
+              </p>
+            </details>
+            <ul id="td-errors" class="td-errors" aria-live="polite"></ul>
+            <div class="td-footer">
+              <button type="button" id="td-save">Salvar</button>
+              <button type="button" id="td-apply">Aplicar no telão</button>
+              <span id="td-msg" class="hint"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

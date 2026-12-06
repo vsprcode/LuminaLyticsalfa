@@ -1,0 +1,571 @@
+{
+  "kind": "SIMULADO",
+  "minutes": 15,
+  "commands": 3203,
+  "outOfOrder": 0,
+  "outages": 29,
+  "finalState": "PRESENTING",
+  "finalConsistent": true,
+  "unexpectedErrors": 0,
+  "heapFirstMB": 15,
+  "heapLastMB": 20.9,
+  "heapMaxMB": 21.6,
+  "requests": {
+    "total": 38408,
+    "perSecond": 42.60218770984099
+  },
+  "metrics": [
+    {
+      "name": "poll_rtt",
+      "label": "Comunicação: consulta leve (ida e volta)",
+      "count": 1000,
+      "mean": 0.829291015625,
+      "median": 0.8021240234375,
+      "p95": 1.35400390625,
+      "max": 3.326904296875,
+      "last": 1.0654296875
+    },
+    {
+      "name": "full_fetch",
+      "label": "Comunicação: consulta completa após mudança",
+      "count": 1000,
+      "mean": 0.302665771484375,
+      "median": 0.2667236328125,
+      "p95": 0.486083984375,
+      "max": 1.227783203125,
+      "last": 0.475830078125
+    },
+    {
+      "name": "processing",
+      "label": "Processamento interno (normalização + estados)",
+      "count": 1000,
+      "mean": 0.01285400390625,
+      "median": 0.012451171875,
+      "p95": 0.01904296875,
+      "max": 0.06201171875,
+      "last": 0.017333984375
+    },
+    {
+      "name": "detect_to_send",
+      "label": "Detecção → envio à projeção",
+      "count": 1000,
+      "mean": 0.36331689453125,
+      "median": 0.32470703125,
+      "p95": 0.564208984375,
+      "max": 1.323486328125,
+      "last": 0.559814453125
+    },
+    {
+      "name": "transport",
+      "label": "Envio → recebimento na projeção (WebSocket)",
+      "count": 1000,
+      "mean": 0.1150810546875,
+      "median": 0.10595703125,
+      "p95": 0.157958984375,
+      "max": 0.379638671875,
+      "last": 0.15625
+    },
+    {
+      "name": "layout",
+      "label": "Ajuste automático da fonte",
+      "count": 1000,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "last": 0
+    },
+    {
+      "name": "receive_to_render",
+      "label": "Recebimento → início da renderização",
+      "count": 1000,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "last": 0
+    },
+    {
+      "name": "render_to_frame",
+      "label": "Início da renderização → primeiro quadro",
+      "count": 1000,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "last": 0
+    },
+    {
+      "name": "internal_total",
+      "label": "TOTAL INTERNO: detecção → primeiro quadro",
+      "count": 1000,
+      "mean": 0.47839794921875,
+      "median": 0.4327392578125,
+      "p95": 0.7109375,
+      "max": 1.619384765625,
+      "last": 0.716064453125
+    },
+    {
+      "name": "sim_e2e",
+      "label": "SIMULADO: troca no simulador → primeiro quadro",
+      "count": 1000,
+      "mean": 25.5099140625,
+      "median": 24.349365234375,
+      "p95": 51.59130859375,
+      "max": 232.931640625,
+      "last": 11.153564453125
+    }
+  ],
+  "memory": [
+    {
+      "atSec": 10,
+      "heapMB": 15,
+      "rssMB": 92
+    },
+    {
+      "atSec": 20,
+      "heapMB": 15.8,
+      "rssMB": 92.6
+    },
+    {
+      "atSec": 30,
+      "heapMB": 15,
+      "rssMB": 86.6
+    },
+    {
+      "atSec": 40,
+      "heapMB": 15.5,
+      "rssMB": 88.2
+    },
+    {
+      "atSec": 50,
+      "heapMB": 15.3,
+      "rssMB": 89.5
+    },
+    {
+      "atSec": 60,
+      "heapMB": 17,
+      "rssMB": 89.9
+    },
+    {
+      "atSec": 70,
+      "heapMB": 16.7,
+      "rssMB": 89.7
+    },
+    {
+      "atSec": 80,
+      "heapMB": 16.2,
+      "rssMB": 90.1
+    },
+    {
+      "atSec": 90,
+      "heapMB": 17.6,
+      "rssMB": 90.4
+    },
+    {
+      "atSec": 100,
+      "heapMB": 16.6,
+      "rssMB": 90.7
+    },
+    {
+      "atSec": 110,
+      "heapMB": 17.1,
+      "rssMB": 90.5
+    },
+    {
+      "atSec": 120,
+      "heapMB": 17.6,
+      "rssMB": 90.6
+    },
+    {
+      "atSec": 130,
+      "heapMB": 17.7,
+      "rssMB": 91.2
+    },
+    {
+      "atSec": 141,
+      "heapMB": 17.9,
+      "rssMB": 91.3
+    },
+    {
+      "atSec": 151,
+      "heapMB": 17.3,
+      "rssMB": 91.7
+    },
+    {
+      "atSec": 161,
+      "heapMB": 17.8,
+      "rssMB": 91.9
+    },
+    {
+      "atSec": 171,
+      "heapMB": 17.6,
+      "rssMB": 92
+    },
+    {
+      "atSec": 181,
+      "heapMB": 18.4,
+      "rssMB": 92.4
+    },
+    {
+      "atSec": 191,
+      "heapMB": 18.9,
+      "rssMB": 92.4
+    },
+    {
+      "atSec": 201,
+      "heapMB": 19.3,
+      "rssMB": 93.3
+    },
+    {
+      "atSec": 211,
+      "heapMB": 18.4,
+      "rssMB": 93.3
+    },
+    {
+      "atSec": 221,
+      "heapMB": 18.5,
+      "rssMB": 93.1
+    },
+    {
+      "atSec": 231,
+      "heapMB": 18.8,
+      "rssMB": 93.8
+    },
+    {
+      "atSec": 241,
+      "heapMB": 19.9,
+      "rssMB": 93.4
+    },
+    {
+      "atSec": 251,
+      "heapMB": 20,
+      "rssMB": 93.8
+    },
+    {
+      "atSec": 260,
+      "heapMB": 19.7,
+      "rssMB": 94.2
+    },
+    {
+      "atSec": 270,
+      "heapMB": 19.8,
+      "rssMB": 94.1
+    },
+    {
+      "atSec": 280,
+      "heapMB": 20.4,
+      "rssMB": 94.5
+    },
+    {
+      "atSec": 290,
+      "heapMB": 20,
+      "rssMB": 94.6
+    },
+    {
+      "atSec": 300,
+      "heapMB": 21.1,
+      "rssMB": 94.8
+    },
+    {
+      "atSec": 310,
+      "heapMB": 21.2,
+      "rssMB": 95.6
+    },
+    {
+      "atSec": 320,
+      "heapMB": 20.8,
+      "rssMB": 95.7
+    },
+    {
+      "atSec": 330,
+      "heapMB": 17.1,
+      "rssMB": 93.6
+    },
+    {
+      "atSec": 340,
+      "heapMB": 17.3,
+      "rssMB": 93.2
+    },
+    {
+      "atSec": 350,
+      "heapMB": 16.8,
+      "rssMB": 93.4
+    },
+    {
+      "atSec": 360,
+      "heapMB": 18,
+      "rssMB": 94
+    },
+    {
+      "atSec": 371,
+      "heapMB": 17,
+      "rssMB": 94
+    },
+    {
+      "atSec": 381,
+      "heapMB": 17.7,
+      "rssMB": 93.7
+    },
+    {
+      "atSec": 391,
+      "heapMB": 18.2,
+      "rssMB": 93.9
+    },
+    {
+      "atSec": 401,
+      "heapMB": 18,
+      "rssMB": 92.9
+    },
+    {
+      "atSec": 411,
+      "heapMB": 17.8,
+      "rssMB": 92.8
+    },
+    {
+      "atSec": 421,
+      "heapMB": 18.4,
+      "rssMB": 94.5
+    },
+    {
+      "atSec": 431,
+      "heapMB": 19,
+      "rssMB": 94.8
+    },
+    {
+      "atSec": 441,
+      "heapMB": 18.7,
+      "rssMB": 94.8
+    },
+    {
+      "atSec": 450,
+      "heapMB": 19.5,
+      "rssMB": 94.9
+    },
+    {
+      "atSec": 460,
+      "heapMB": 19.5,
+      "rssMB": 94.9
+    },
+    {
+      "atSec": 470,
+      "heapMB": 18.8,
+      "rssMB": 94.9
+    },
+    {
+      "atSec": 480,
+      "heapMB": 19.7,
+      "rssMB": 95
+    },
+    {
+      "atSec": 490,
+      "heapMB": 20,
+      "rssMB": 95.1
+    },
+    {
+      "atSec": 500,
+      "heapMB": 19.4,
+      "rssMB": 95.1
+    },
+    {
+      "atSec": 510,
+      "heapMB": 19.3,
+      "rssMB": 95.3
+    },
+    {
+      "atSec": 520,
+      "heapMB": 19.5,
+      "rssMB": 95.4
+    },
+    {
+      "atSec": 530,
+      "heapMB": 20.4,
+      "rssMB": 95.4
+    },
+    {
+      "atSec": 540,
+      "heapMB": 20.6,
+      "rssMB": 95.4
+    },
+    {
+      "atSec": 550,
+      "heapMB": 19.9,
+      "rssMB": 95.2
+    },
+    {
+      "atSec": 561,
+      "heapMB": 21.2,
+      "rssMB": 95.3
+    },
+    {
+      "atSec": 571,
+      "heapMB": 20.8,
+      "rssMB": 95.4
+    },
+    {
+      "atSec": 581,
+      "heapMB": 21.6,
+      "rssMB": 95.7
+    },
+    {
+      "atSec": 591,
+      "heapMB": 21.2,
+      "rssMB": 96.3
+    },
+    {
+      "atSec": 601,
+      "heapMB": 20.6,
+      "rssMB": 96.4
+    },
+    {
+      "atSec": 611,
+      "heapMB": 20.6,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 621,
+      "heapMB": 21.5,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 631,
+      "heapMB": 21,
+      "rssMB": 96.7
+    },
+    {
+      "atSec": 641,
+      "heapMB": 16.7,
+      "rssMB": 93.8
+    },
+    {
+      "atSec": 650,
+      "heapMB": 17,
+      "rssMB": 93.9
+    },
+    {
+      "atSec": 660,
+      "heapMB": 17.4,
+      "rssMB": 95.6
+    },
+    {
+      "atSec": 670,
+      "heapMB": 17.5,
+      "rssMB": 95.7
+    },
+    {
+      "atSec": 680,
+      "heapMB": 18.3,
+      "rssMB": 95.7
+    },
+    {
+      "atSec": 690,
+      "heapMB": 17.6,
+      "rssMB": 95.8
+    },
+    {
+      "atSec": 700,
+      "heapMB": 17.6,
+      "rssMB": 95.8
+    },
+    {
+      "atSec": 710,
+      "heapMB": 18.5,
+      "rssMB": 95.8
+    },
+    {
+      "atSec": 720,
+      "heapMB": 18,
+      "rssMB": 95.9
+    },
+    {
+      "atSec": 730,
+      "heapMB": 18.3,
+      "rssMB": 95.6
+    },
+    {
+      "atSec": 740,
+      "heapMB": 19.3,
+      "rssMB": 95.7
+    },
+    {
+      "atSec": 750,
+      "heapMB": 18.4,
+      "rssMB": 95.8
+    },
+    {
+      "atSec": 761,
+      "heapMB": 18.2,
+      "rssMB": 96
+    },
+    {
+      "atSec": 771,
+      "heapMB": 19,
+      "rssMB": 96.5
+    },
+    {
+      "atSec": 781,
+      "heapMB": 18.5,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 791,
+      "heapMB": 20.2,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 801,
+      "heapMB": 19.2,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 811,
+      "heapMB": 20.1,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 821,
+      "heapMB": 19.9,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 831,
+      "heapMB": 20.6,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 841,
+      "heapMB": 20,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 851,
+      "heapMB": 20,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 861,
+      "heapMB": 20.6,
+      "rssMB": 96.6
+    },
+    {
+      "atSec": 871,
+      "heapMB": 20.9,
+      "rssMB": 96.8
+    },
+    {
+      "atSec": 881,
+      "heapMB": 20.5,
+      "rssMB": 97
+    },
+    {
+      "atSec": 890,
+      "heapMB": 20.4,
+      "rssMB": 97
+    },
+    {
+      "atSec": 900,
+      "heapMB": 20.9,
+      "rssMB": 97.1
+    }
+  ]
+}

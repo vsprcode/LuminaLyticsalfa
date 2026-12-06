@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-desktop
+storybook-static
+release
+logs
+config/local.json
+config/desktop.json
+docs/validation/raw
+.env*

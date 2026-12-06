@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "cinematografico",
+  "name": "Cinematográfico",
+  "version": 1,
+  "description": "Profundidade e contraste.",
+  "colors": {
+    "background": "#050505",
+    "primary": "#1d2430",
+    "secondary": "#3a3f4a",
+    "text": "#f2f2f2",
+    "accent": "#ffd9a0"
+  },
+  "typography": {
+    "fontFamily": "condensada",
+    "fontWeight": 700,
+    "fontScale": 1.05,
+    "letterSpacing": 0.06
+  },
+  "motion": {
+    "entry": "blur-reveal",
+    "granularity": "line",
+    "exit": "blur-out",
+    "transition": "sequential",
+    "intensity": 1.2,
+    "speed": 0.85
+  },
+  "graphics": {
+    "background": "grafite",
+    "intensity": 1.1,
+    "look": {
+      "aurora": 0.35,
+      "surface": {
+        "texture": "grain",
+        "textureAmount": 0.6,
+        "camera": 0.5,
+        "blur": 0.2
+      },
+      "lighting": {
+        "raysColor": "#ffe2b8",
+        "rays": 0.2,
+        "raysAngle": -15,
+        "radialColor": "#ffd9a0",
+        "radial": 0.08,
+        "radialY": 0.7,
+        "pulse": 0.05,
+        "reactive": 0.4,
+        "bloom": 0.6,
+        "bloomThreshold": 0.55
+      },
+      "particles": {
+        "enabled": true,
+        "color": "#ffe2b8",
+        "density": 0.6,
+        "speed": 0.4,
+        "maxHeight": 1,
+        "floorGlow": 0,
+        "opacity": 0.6,
+        "direction": 80,
+        "depthBlur": 0.8
+      },
+      "highlight": {
+        "color": "#ffd9a0",
+        "glow": 0.4
+      }
+    }
+  },
+  "audio": {
+    "focus": "bateria",
+    "intensity": 0.9,
+    "bass": {
+      "style": "linha",
+      "color": "#ffd9a0",
+      "y": 0.15
+    }
+  }
+}

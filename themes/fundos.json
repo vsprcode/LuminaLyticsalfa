@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "backgrounds": [
+    {
+      "id": "violeta",
+      "name": "Violeta",
+      "aurora": 1,
+      "palette": {
+        "background": "#080b19",
+        "primary": "#5865d8",
+        "secondary": "#873bc4"
+      },
+      "particles": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "poeira-dourada",
+      "name": "Poeira dourada",
+      "aurora": 0,
+      "palette": {
+        "background": "#0b0b0c",
+        "primary": "#141210",
+        "secondary": "#1c160c"
+      },
+      "particles": {
+        "enabled": true,
+        "color": "#ffc85a",
+        "density": 2.5,
+        "size": 1,
+        "speed": 0.8,
+        "maxHeight": 0.62,
+        "floorGlow": 1,
+        "lineY": 0.26,
+        "spread": 0.42,
+        "downShare": 0.25
+      }
+    },
+    {
+      "id": "azul-profundo",
+      "name": "Azul profundo",
+      "aurora": 1,
+      "palette": {
+        "background": "#050a18",
+        "primary": "#2456c9",
+        "secondary": "#1aa3d9"
+      },
+      "particles": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "ambar",
+      "name": "Âmbar",
+      "aurora": 1,
+      "palette": {
+        "background": "#120a04",
+        "primary": "#b8641c",
+        "secondary": "#d39a2c"
+      },
+      "particles": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "verde-agua",
+      "name": "Verde-água",
+      "aurora": 1,
+      "palette": {
+        "background": "#04110f",
+        "primary": "#1b8f86",
+        "secondary": "#2bb3a0"
+      },
+      "particles": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "grafite",
+      "name": "Grafite",
+      "aurora": 1,
+      "palette": {
+        "background": "#0a0b0d",
+        "primary": "#3d4350",
+        "secondary": "#5a6170"
+      },
+      "particles": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "palco",
+      "name": "Palco",
+      "aurora": 0.35,
+      "palette": {
+        "background": "#07070c",
+        "primary": "#26244a",
+        "secondary": "#3a2f6b"
+      },
+      "surface": {
+        "texture": "grain",
+        "textureAmount": 0.5,
+        "camera": 0.6,
+        "blur": 0.4
+      },
+      "lighting": {
+        "ambientColor": "#6a5cff",
+        "ambient": 0.03,
+        "radialColor": "#7c6cff",
+        "radial": 0.18,
+        "radialX": 0.5,
+        "radialY": 0.55,
+        "radialRadius": 0.55,
+        "raysColor": "#cfd6ff",
+        "rays": 0.22,
+        "raysAngle": 18,
+        "pulse": 0.12,
+        "pulsePeriod": 7,
+        "reactive": 0.8,
+        "bloom": 0.9,
+        "bloomThreshold": 0.5
+      },
+      "particles": {
+        "enabled": true,
+        "color": "#dfe4ff",
+        "density": 0.8,
+        "size": 1,
+        "speed": 0.6,
+        "maxHeight": 1,
+        "floorGlow": 0,
+        "opacity": 0.8,
+        "direction": 70,
+        "depthBlur": 0.7
+      },
+      "highlight": {
+        "color": "#b9b2ff",
+        "glow": 0.6
+      }
+    },
+    {
+      "id": "tinta-neon",
+      "name": "Tinta neon",
+      "aurora": 0,
+      "palette": {
+        "background": "#0e1420",
+        "primary": "#16c0d8",
+        "secondary": "#e81f74"
+      },
+      "layers": {
+        "iluminacao": false,
+        "particulas": false,
+        "decorativos": false,
+        "destaque": true
+      },
+      "image": {
+        "src": "/imagens/tinta-neon.jpg",
+        "react": 1,
+        "splatter": 1,
+        "drift": 1
+      }
+    }
+  ]
+}

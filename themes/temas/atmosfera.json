@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "atmosfera",
+  "name": "Atmosfera",
+  "version": 1,
+  "description": "Luzes difusas e movimento suave.",
+  "colors": {
+    "background": "#04111a",
+    "primary": "#1b6f8f",
+    "secondary": "#2bb3a0",
+    "text": "#f4fbff",
+    "accent": "#9fe7dd"
+  },
+  "typography": {
+    "fontFamily": "humanista",
+    "fontWeight": 600
+  },
+  "motion": {
+    "entry": "fade",
+    "granularity": "line",
+    "exit": "fade-out",
+    "transition": "overlap",
+    "intensity": 0.6,
+    "speed": 0.75
+  },
+  "graphics": {
+    "background": "verde-agua",
+    "intensity": 0.9,
+    "look": {
+      "surface": {
+        "texture": "nevoa",
+        "textureAmount": 0.6,
+        "camera": 0.5,
+        "blur": 0.7
+      },
+      "lighting": {
+        "pulse": 0.08,
+        "pulsePeriod": 12,
+        "reactive": 0.5
+      },
+      "highlight": {
+        "color": "#9fe7dd",
+        "glow": 0.4
+      }
+    }
+  },
+  "audio": {
+    "focus": "baixo",
+    "intensity": 0.8,
+    "bass": {
+      "style": "ondas",
+      "color": "#9fe7dd",
+      "y": 0.2
+    }
+  }
+}

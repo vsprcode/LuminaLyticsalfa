@@ -1,0 +1,34 @@
+Fontes temáticas do Lumina Lyrics — créditos e licenças
+============================================================
+
+Todas são livres para uso comercial e para embutir/redistribuir,
+sob SIL Open Font License (OFL) ou Apache License 2.0.
+
+- Bangers  [Bangers-Regular.ttf]
+    Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+    Licença: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+    https://scripts.sil.org/OFL
+
+- Chewy  [Chewy-Regular.ttf]
+    Copyright (c) 2010 by Font Diner, Inc DBA Sideshow. All rights reserved.
+    Licença: Licensed under the Apache License, Version 2.0
+    http://www.apache.org/licenses/LICENSE-2.0
+
+- Patrick Hand  [PatrickHand-Regular.ttf]
+    Copyright (c) 2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
+    Licença: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+    http://scripts.sil.org/OFL
+
+- Permanent Marker  [PermanentMarker-Regular.ttf]
+    Copyright (c) 2010 by Font Diner, Inc. All rights reserved.
+    Licença: Licensed under the Apache License, Version 2.0
+    http://www.apache.org/licenses/LICENSE-2.0
+
+- Rock Salt  [RockSalt-Regular.ttf]
+    Copyright (c) 2010 by Font Diner, Inc DBA Sideshow. All rights reserved.
+    Licença: Licensed under the Apache License, Version 2.0
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Textos completos das licenças:
+  SIL OFL 1.1: https://openfontlicense.org
+  Apache 2.0:  https://www.apache.org/licenses/LICENSE-2.0

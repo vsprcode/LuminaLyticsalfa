@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "minimalista",
+  "name": "Minimalista",
+  "version": 1,
+  "description": "Tipografia dominante e efeitos discretos.",
+  "colors": {
+    "background": "#000000",
+    "primary": "#111316",
+    "secondary": "#1c1f24",
+    "text": "#ffffff",
+    "accent": "#ffffff"
+  },
+  "typography": {
+    "fontFamily": "sistema",
+    "fontWeight": 800,
+    "fontScale": 1.25,
+    "letterSpacing": -0.01
+  },
+  "motion": {
+    "entry": "fade",
+    "granularity": "line",
+    "exit": "fade-out",
+    "transition": "overlap",
+    "intensity": 0.4,
+    "speed": 1.2
+  },
+  "graphics": {
+    "background": "grafite",
+    "intensity": 0.5,
+    "look": {
+      "aurora": 0.2
+    }
+  },
+  "audio": {
+    "focus": "bateria",
+    "intensity": 0.5,
+    "bass": {
+      "style": "linha",
+      "color": "#ffffff",
+      "y": 0.12
+    }
+  }
+}

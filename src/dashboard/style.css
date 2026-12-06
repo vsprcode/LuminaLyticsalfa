@@ -1,0 +1,1778 @@
+/* ---------- Visual Lumina Lyrics: paleta num lugar só ----------
+   Para mudar o visual do painel inteiro, troque os valores abaixo. */
+:root {
+  --bg: #0e1420;
+  --bg-top: #111827;
+  --card-a: #1d2533;
+  --card-b: #191f2b;
+  --line: #303a4b;
+  --field: #121a26;
+  --field-line: #36425a;
+  --text: #e8ecf2;
+  --title: #f3f5f8;
+  --text-2: #9aa5b5;
+  --text-3: #8f9aab;
+  --btn: #232c3b;
+  --btn-line: #38455b;
+  --btn-hover: #2c374a;
+  --chip: #182131;
+  --chip-line: #2d394d;
+  --accent: #f0c36a;
+  --accent-strong: #e0ab48;
+  --accent-ink: #1b1507;
+  --accent-line: rgb(240 195 106 / 55%);
+  --accent-soft: rgb(240 195 106 / 12%);
+  --radius: 14px;
+  accent-color: var(--accent);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: dark;
+  font: 14px/1.45 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid #8ab4ff;
+  outline-offset: 2px;
+}
+
+body {
+  margin: 0;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-top);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+h1 {
+  font-size: 17px;
+  margin: 0;
+}
+
+h1 small {
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.top__status {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  /* Cada cartão com a sua altura (antes todos esticavam até o mais alto, o Controles). */
+  align-items: start;
+  gap: 14px;
+  padding: 14px 20px 40px;
+}
+
+.card {
+  background: #1b1f24;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.card--wide {
+  grid-column: 1 / -1;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: 8px 10px;
+}
+
+.form label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.form__wide {
+  grid-column: 1 / -1;
+}
+
+.form__actions,
+.row,
+.buttons,
+.songs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.songs {
+  margin-top: 8px;
+}
+
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input:not([type='checkbox']) {
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 5px;
+  padding: 6px 8px;
+  min-width: 0;
+}
+
+/* Barras deslizantes sem caixa: com espaçamento interno a bolinha parava antes
+   do fim (no máximo parecia faltar um pedaço) e a barra ficava mais larga. */
+input[type='range'] {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+button {
+  background: var(--btn);
+  border: 1px solid var(--btn-line);
+  border-radius: 5px;
+  padding: 6px 11px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+
+button.primary {
+  background: #2457c5;
+  border-color: #2f66dc;
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 10px 0 0;
+  padding: 8px 10px 10px;
+}
+
+fieldset:disabled {
+  opacity: 0.45;
+}
+
+fieldset label {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin: 3px 12px 3px 0;
+}
+
+.hint {
+  color: var(--text-3);
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 12px 0 0;
+}
+
+.kv dt {
+  color: var(--text-2);
+}
+
+.kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #777;
+  vertical-align: middle;
+}
+
+.dot[data-state='ok'] {
+  background: #2fb35a;
+}
+
+.dot[data-state='wait'] {
+  background: #d9a521;
+}
+
+.dot[data-state='error'],
+.dot[data-state='down'] {
+  background: #d23c3c;
+}
+
+.badge {
+  font: 600 12px/1 ui-monospace, Consolas, monospace;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #333;
+}
+
+.badge[data-state='PRESENTING'] {
+  background: #1f6f3c;
+}
+
+.badge[data-state='ERROR'] {
+  background: #9b2121;
+}
+
+.badge[data-state='CONNECTING'] {
+  background: #8a6a10;
+}
+
+.badge[data-state='BLACK_SCREEN'],
+.badge[data-state='TEXT_HIDDEN'] {
+  background: #3b3f8f;
+}
+
+.badge--sim {
+  background: #8a3b8f;
+}
+
+.texts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+
+.text-box {
+  margin: 0;
+  min-height: 90px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  font: 14px/1.4 ui-monospace, Consolas, monospace;
+}
+
+.preview {
+  margin-top: 10px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+}
+
+.preview iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+  flex: 1;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  text-align: right;
+  padding: 5px 8px;
+  border-bottom: 1px solid #262a30;
+  white-space: nowrap;
+}
+
+th[scope='row'],
+thead th:first-child {
+  text-align: left;
+  font-weight: 400;
+  white-space: normal;
+}
+
+tr.is-key th,
+tr.is-key td {
+  font-weight: 700;
+}
+
+tr.is-sim th {
+  color: #d59adb;
+}
+
+.log {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 340px;
+  overflow: auto;
+  font: 12px/1.5 ui-monospace, Consolas, monospace;
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 105px 100px 1fr;
+  gap: 8px;
+  padding: 2px 4px;
+  border-bottom: 1px solid #1f2328;
+}
+
+.log li[data-level='warn'] {
+  color: #e8c25a;
+}
+
+.log li[data-level='error'] {
+  color: #ff7b7b;
+}
+
+.log li[data-level='debug'] {
+  color: #7f8892;
+}
+
+.log__src {
+  color: #8ab4ff;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #23324d;
+  border: 1px solid #36507f;
+  padding: 10px 14px;
+  border-radius: 6px;
+  max-width: 420px;
+}
+
+.toast[data-error='true'] {
+  background: #4d2323;
+  border-color: #7f3636;
+}
+
+/* Celular como telão: QR code (fundo branco, necessário para a leitura). */
+.lan {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+.lan[hidden] {
+  display: none;
+}
+.lan-qr {
+  flex: 0 0 auto;
+  width: 168px;
+  height: 168px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 8px;
+}
+.lan-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lan-text p {
+  margin: 0 0 6px;
+}
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+  word-break: break-all;
+}
+
+/* Julgamento das métricas: palavra + cor (a cor sozinha não basta para quem não distingue cores). */
+.verdict {
+  display: inline-block;
+  min-width: 72px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-align: center;
+  cursor: help;
+}
+.verdict--ok {
+  background: #1f7a3e;
+  color: #fff;
+}
+.verdict--warn {
+  background: #e0b100;
+  color: #1a1a1a;
+}
+.verdict--critical {
+  background: #c62828;
+  color: #fff;
+}
+.verdict--nodata {
+  background: #3a3f47;
+  color: #c9ced6;
+}
+.verdict-summary {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 6px solid #3a3f47;
+  border-radius: 4px;
+  background: #1b1e23;
+  font-weight: 600;
+}
+.verdict-summary[data-verdict='ok'] {
+  border-left-color: #1f7a3e;
+}
+.verdict-summary[data-verdict='warn'] {
+  border-left-color: #e0b100;
+}
+.verdict-summary[data-verdict='critical'] {
+  border-left-color: #c62828;
+}
+
+
+/* Card "Controles": botões do motor empilhados, cada um com sua explicação. */
+.controls-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+.control {
+  display: grid;
+  gap: 4px;
+}
+/* Só os botões de liga/desliga (filhos diretos); as miniaturas do seletor têm regra própria. */
+.control > button {
+  justify-self: start;
+  min-width: 220px;
+}
+.control .hint {
+  margin: 0;
+}
+.control-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Seletor de fundos: miniaturas paradas; animam ao passar o mouse. */
+/* min-width: 0 + colunas minmax(0, 1fr): sem isso o tamanho interno do canvas (que o motor
+   ajusta pela largura exibida) empurra a coluna, e a miniatura cresce e invade a vizinha. */
+.bg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.bg-thumb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  gap: 4px;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bg-thumb:hover,
+.bg-thumb:focus-visible {
+  border-color: #3b4252;
+}
+.bg-thumb[aria-checked='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.bg-thumb canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  background: #000;
+}
+.bg-thumb.stage--fallback-bg canvas {
+  background: radial-gradient(ellipse at 30% 40%, var(--bg-c2, #333), transparent 60%), linear-gradient(160deg, var(--bg-c1, #222), var(--bg-base, #000));
+}
+.thumb-media {
+  position: relative;
+}
+.theme-sample {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.35em;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 0 0.3em rgb(0 0 0 / 0.7);
+}
+.bg-thumb > span {
+  font-size: 0.85em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Áudio reativo (Fase 5) */
+.audio-field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9em;
+}
+.audio-field select {
+  max-width: 100%;
+  background: var(--field);
+  color: inherit;
+  border: 1px solid var(--field-line);
+  border-radius: 5px;
+  padding: 5px 6px;
+}
+.audio-meter {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 8px;
+  align-items: center;
+  font-size: 0.85em;
+}
+.meter {
+  height: 8px;
+  background: var(--field);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.meter > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #1f7a3e, #2ea35a);
+  transition: width 90ms linear;
+}
+.meter--focus > span {
+  background: linear-gradient(90deg, #b8860b, #f2c14e);
+}
+.beat-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--btn);
+  justify-self: center;
+}
+.beat-dot.is-on {
+  background: #f2c14e;
+  box-shadow: 0 0 8px #f2c14e;
+}
+.audio-sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  font-size: 0.85em;
+}
+.audio-sliders label {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.audio-sliders input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Gestão dos temas (Fase 6, 9.4) */
+.theme-dialog {
+  width: min(1500px, 96vw);
+  max-height: 94vh;
+  padding: 0;
+  background: var(--bg-top);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.theme-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+.td-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.td-head h2 {
+  margin: 0;
+  font-size: 1.1em;
+}
+.td-body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 16px;
+}
+.td-list {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  max-height: 320px;
+  overflow: auto;
+  display: grid;
+  gap: 4px;
+}
+.td-list button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.td-list button[aria-selected='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.td-badge {
+  font-size: 0.75em;
+  opacity: 0.75;
+}
+.td-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.td-main {
+  display: grid;
+  /* Editor visual à esquerda, prévia grande à direita (Fase 7, etapa C). */
+  grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  align-items: start;
+}
+.td-right {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.td-preview {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 58vh;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.td-preview canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.td-editor {
+  width: 100%;
+  min-height: 220px;
+  max-height: 32vh;
+  font: 12px/1.45 ui-monospace, Consolas, monospace;
+  background: var(--field);
+  color: #dfe6ee;
+  border: 1px solid var(--field-line);
+  border-radius: 6px;
+  padding: 8px;
+  resize: vertical;
+}
+.td-errors {
+  margin: 0;
+  padding-left: 18px;
+  color: #ff8a80;
+  font-size: 0.85em;
+}
+.td-footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+
+/* ---------- Ao vivo (Fase 7, etapa A) ---------- */
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.live-grid button {
+  min-width: 0;
+  padding: 8px 6px;
+}
+.live-grid .live-emergency {
+  grid-column: 1 / -1;
+  padding: 10px;
+  font-weight: 700;
+  border: 2px solid #b3261e;
+  color: #ffb4ab;
+}
+#toggle-graphics[data-standby='true'] {
+  border-style: dashed;
+  color: #c9ced6;
+}
+.live-banner {
+  flex-basis: 100%;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-align: center;
+  background: #2b3a55;
+  color: #fff;
+}
+.live-banner[data-level='alert'] {
+  background: #b3261e;
+}
+
+/* ---------- Resumo no topo (Fase 7, etapa B) ---------- */
+.summary {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sum {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--chip);
+  border: 1px solid var(--chip-line);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.sum::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6b737d;
+}
+.sum[data-state='ok']::before {
+  background: #2ea35a;
+}
+.sum[data-state='warn']::before {
+  background: #e0a526;
+}
+.sum[data-state='error']::before {
+  background: #e5483c;
+}
+.sum[data-state='info']::before {
+  background: #5b8def;
+}
+.sum[data-state='error'] {
+  border-color: #7a2a24;
+}
+.output-warn {
+  color: #f2c14e;
+}
+/* Grupo "Avançado" recolhido (simulação e gatilho). */
+.advanced > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.advanced > summary::-webkit-details-marker {
+  display: none;
+}
+.advanced > summary h2 {
+  display: inline;
+  margin: 0;
+}
+.advanced > summary h2::before {
+  content: '▸ ';
+}
+.advanced[open] > summary h2::before {
+  content: '▾ ';
+}
+.advanced h2 small {
+  font-weight: 400;
+  color: var(--text-2);
+}
+.grid--inner {
+  padding: 12px 0 0;
+}
+
+/* Tema e Fundo recolhidos: um botão com a escolha atual; abre a grade de miniaturas. */
+.picker > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #3a3f47;
+  border-radius: 6px;
+  background: var(--chip);
+}
+.picker > summary::-webkit-details-marker {
+  display: none;
+}
+.picker > summary::after {
+  content: '▾';
+  margin-left: auto;
+  color: var(--text-2);
+}
+.picker[open] > summary::after {
+  content: '▴';
+}
+.picker > summary:hover {
+  border-color: #5b6470;
+}
+.picker > summary .control-title {
+  margin: 0;
+}
+.picker-current {
+  font-weight: 600;
+  color: #e6e9ee;
+}
+.picker[open] > .bg-grid {
+  margin-top: 8px;
+}
+
+/* Terceira coluna do topo: Conexão em cima, Apresentação embaixo (pedido do operador, 01/12). */
+.stack {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Linha de cima (pedido do operador, 01/12): Controles à esquerda com largura fixa; Projeção e
+   Conexão + Apresentação esticam até o canto direito. Telas estreitas: volta ao automático. */
+.top-row {
+  grid-column: 1 / -1;
+  display: grid;
+  /* Controles mais largo (duas colunas internas, cabe na tela sem rolar); Projeção menor. */
+  grid-template-columns: minmax(640px, 1.35fr) minmax(360px, 1fr) minmax(380px, 1fr);
+  gap: 14px;
+  /* Os três cartões terminam alinhados embaixo. */
+  align-items: stretch;
+  min-width: 0;
+}
+.top-row > .stack {
+  display: flex;
+  flex-direction: column;
+}
+.top-row > .stack > .card:last-child {
+  flex: 1;
+}
+/* Controles em duas colunas: à esquerda Ao vivo, Tema, Fundo e os botões gerais; à direita o Áudio. */
+.top-row .controls-list {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 18px;
+  row-gap: 10px;
+  align-items: start;
+}
+.top-row .live-grid button {
+  padding: 7px 4px;
+  font-size: 0.92em;
+}
+.top-row .controls-list > .control {
+  grid-column: 1;
+}
+.top-row .controls-list > .control--audio {
+  grid-column: 2;
+  grid-row: 1 / span 12;
+}
+@media (max-width: 1700px) {
+  .top-row {
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    align-items: start;
+  }
+  .top-row .controls-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .top-row .controls-list > .control--audio {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* Ponte ligada sem janela do telão: amarelo (ela não age até a janela abrir). */
+#toggle-bridge[data-waiting='true'] {
+  border-color: #b58410;
+  color: #f2c14e;
+  box-shadow: inset 0 0 0 1px #b58410;
+}
+
+/* ---------- Editor visual de temas (Fase 7, etapa C) ---------- */
+.te-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.te-tab {
+  padding: 5px 10px;
+  font-size: 0.9em;
+}
+.te-tab[aria-selected='true'] {
+  border-color: #4c8dff;
+  box-shadow: inset 0 0 0 1px #4c8dff;
+  background: #1d2633;
+}
+.te-panel {
+  display: grid;
+  gap: 6px;
+  max-height: 64vh;
+  overflow: auto;
+  padding-right: 6px;
+}
+.te-panel[hidden] {
+  display: none;
+}
+.te-group {
+  margin: 8px 0 0;
+  font-size: 0.85em;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.te-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 52px 28px;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.9em;
+}
+.te-row--color {
+  grid-template-columns: minmax(0, 1fr) 60px 28px;
+}
+.te-row--select {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 210px) 28px;
+}
+.te-row--toggle,
+.te-row--flag {
+  grid-template-columns: 20px minmax(0, 1fr) 28px;
+}
+.te-row--flag {
+  grid-template-columns: 20px minmax(0, 1fr);
+}
+.te-row select {
+  min-width: 0;
+  background: var(--field);
+  color: inherit;
+  border: 1px solid var(--field-line);
+  border-radius: 5px;
+  padding: 3px 4px;
+}
+.te-row input[type='range'] {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.te-row input[type='color'] {
+  width: 56px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--field-line);
+  background: none;
+}
+.te-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: #c9ced6;
+}
+.te-reset {
+  padding: 2px 0;
+  min-width: 0;
+  font-size: 0.95em;
+}
+.te-reset:disabled {
+  opacity: 0.25;
+}
+/* Ajuste próprio por cima do fundo de partida: marca discreta no nome. */
+.te-row--own .te-label::after {
+  content: ' •';
+  color: #4c8dff;
+}
+.te-hint {
+  grid-column: 1 / -1;
+  margin: -2px 0 2px;
+  font-size: 0.8em;
+  color: #8a929c;
+}
+.td-advanced > summary {
+  cursor: pointer;
+  color: var(--text-2);
+}
+.td-advanced[open] > .td-editor {
+  margin-top: 6px;
+}
+
+/* Letra da prévia: mesmo componente do telão (LyricStage), com as regras da projeção. */
+.td-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: size;
+  /* Acima das camadas de fundo (.paint-bg/.bass-dom/.splat-layer são irmãs com z-index 0),
+     para a letra de exemplo aparecer por cima — igual ao telão, onde .layer tem z-index 1. */
+  z-index: 2;
+}
+.td-stage .layer {
+  position: absolute;
+  inset: 7% 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.td-stage .block {
+  color: var(--lyric-color, #fff);
+  font-family: var(--lyric-font, 'Segoe UI', system-ui, sans-serif);
+  font-weight: var(--lyric-weight, 600);
+  letter-spacing: var(--lyric-spacing, 0);
+  line-height: 1.2;
+  text-align: center;
+  font-kerning: normal;
+  text-shadow:
+    0 0 0.35em rgb(0 0 0 / 0.65),
+    0 0.04em 0.12em rgb(0 0 0 / 0.55);
+}
+.td-stage .block--nowrap {
+  width: max-content;
+}
+.td-stage .block--nowrap .line {
+  white-space: pre;
+}
+.td-stage .block--wrap {
+  width: 100%;
+}
+.td-stage .block--wrap .line {
+  white-space: pre-wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+.td-stage .line {
+  display: block;
+}
+.td-stage .word,
+.td-stage .char {
+  display: inline-block;
+}
+.td-stage .word {
+  white-space: nowrap;
+}
+.td-stage .word--minor {
+  font-size: 0.8em;
+  opacity: 0.92;
+}
+.td-stage .word--emphasis {
+  font-size: 1.3em;
+  font-weight: 800;
+}
+.td-stage .line--start {
+  text-align: left;
+}
+.td-stage .line--end {
+  text-align: right;
+}
+.td-stage .line--fill {
+  line-height: 1.05;
+}
+@media (max-width: 1100px) {
+  .td-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pulso da letra (ideia do operador, 01/12) */
+.text-pulse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  font-size: 0.9em;
+}
+.text-pulse label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+.text-pulse input[type='range'] {
+  width: 110px;
+  min-width: 0;
+}
+
+/* ---------- Animações (Fase 7, etapa D) ---------- */
+.anim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 12px;
+  font-size: 0.9em;
+  align-items: start;
+}
+.anim-grid > label,
+.anim-field {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.anim-wide,
+.anim-toggles {
+  grid-column: 1 / -1;
+}
+.anim-grid select {
+  min-width: 0;
+  background: var(--field);
+  color: inherit;
+  border: 1px solid var(--field-line);
+  border-radius: 5px;
+  padding: 4px;
+}
+/* As 3 colunas têm a mesma forma: cabeçalho (nome + valor + ↺) e controle,
+   com alturas fixas, para os nomes e os controles ficarem na mesma linha. */
+.anim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+}
+.anim-head label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.anim-head .te-reset {
+  padding: 0 6px;
+  flex: none;
+}
+.anim-field select,
+.anim-field input[type='range'] {
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  min-width: 0;
+  margin: 0;
+}
+.anim-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.anim-pool {
+  margin-top: 6px;
+  font-size: 0.9em;
+}
+.anim-pool > summary {
+  cursor: pointer;
+  color: #c9ced6;
+}
+.anim-pool ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px 12px;
+}
+.anim-pool li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 28px;
+  gap: 6px;
+  align-items: center;
+}
+.an-play {
+  padding: 1px 0;
+  min-width: 0;
+}
+
+/* Lumina Lyrics (Fase 8): monitor do telão */
+.app-display {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 4px 0 8px;
+  font-size: 0.9em;
+}
+.app-display select {
+  flex: 1;
+  min-width: 0;
+  background: var(--field);
+  color: inherit;
+  border: 1px solid var(--field-line);
+  border-radius: 5px;
+  padding: 4px;
+}
+
+.app-prefs {
+  font-size: 0.9em;
+  margin-bottom: 6px;
+}
+.app-prefs label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.app-prefs .hint {
+  margin: 2px 0 0;
+}
+/* Só dentro do app: no navegador ficam escondidos (o display acima não pode passar por cima do hidden). */
+.app-display[hidden],
+.app-prefs[hidden] {
+  display: none;
+}
+
+/* =====================================================================
+   Visual Lumina Lyrics (pedido do operador, 01/12)
+   Só aparência: nenhuma regra aqui muda o que os botões fazem.
+   As cores vêm da paleta no topo do arquivo (:root).
+   ===================================================================== */
+html {
+  background:
+    radial-gradient(1200px 520px at 75% -120px, rgb(52 72 120 / 35%), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+/* Topo: ícone + nome, status em pílulas. */
+.top {
+  background: rgb(14 20 32 / 96%);
+  border-bottom-color: var(--line);
+  padding: 10px 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 35%);
+}
+.brand__name {
+  display: grid;
+  line-height: 1.1;
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--title);
+}
+.brand__name small {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.badge {
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+/* Resumo na mesma linha do nome (economiza uma linha do topo); em telas estreitas quebra sozinho. */
+.top .summary {
+  flex: 1 1 auto;
+  flex-basis: auto;
+  order: 1;
+  justify-content: center;
+}
+.top__status {
+  order: 2;
+}
+.live-banner {
+  order: 3;
+}
+.sum {
+  padding: 5px 12px;
+  background: var(--chip);
+  border-color: var(--chip-line);
+  font-weight: 600;
+}
+
+/* Cartões */
+.grid {
+  gap: 16px;
+  padding: 14px 24px 40px;
+}
+.top-row,
+.stack {
+  gap: 16px;
+}
+.card {
+  background: linear-gradient(145deg, var(--card-a), var(--card-b));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+.card h2 {
+  color: var(--title);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.hint {
+  font-size: 12.5px;
+}
+
+/* Botões e campos */
+button {
+  border-radius: 8px;
+  transition: background 0.12s, border-color 0.12s;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+button.primary:hover:not(:disabled) {
+  background: #f5d088;
+}
+input:not([type='checkbox']):not([type='range']),
+select {
+  border-radius: 8px;
+}
+select {
+  background-color: var(--field);
+  border-color: var(--field-line);
+}
+.picker > summary {
+  border-radius: 10px;
+  background: var(--field);
+  border-color: var(--field-line);
+}
+.picker > summary:hover {
+  border-color: var(--accent-line);
+}
+
+/* Chaves liga/desliga: o texto "ligado/desligado" continua no botão (leitor de tela e
+   quem prefere ler); a chave à direita mostra o mesmo estado de longe. */
+button.switch {
+  position: relative;
+  text-align: left;
+  padding: 6px 62px 6px 12px;
+  border-radius: 10px;
+  background: var(--btn);
+}
+button.switch::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 40px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 999px;
+  background: #3a4558;
+  transition: background 0.15s;
+}
+button.switch::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 31px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #c3ccd8;
+  transition: right 0.15s, background 0.15s;
+}
+button.switch[aria-pressed='true'] {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+button.switch[aria-pressed='true']::after {
+  background: var(--accent);
+}
+button.switch[aria-pressed='true']::before {
+  right: 13px;
+  background: #fffaf0;
+}
+.control > button.switch {
+  justify-self: stretch;
+}
+/* Fundo animado ligado, mas em espera (o Holyrics está no telão): chave apagada. */
+#toggle-graphics[data-standby='true']::after {
+  background: #6e5f3e;
+}
+/* Ponte ligada esperando a janela do telão: chave âmbar. */
+#toggle-bridge[data-waiting='true']::after {
+  background: #b58410;
+}
+
+/* Áudio reativo ligado: o bloco ganha contorno dourado (o padding existe sempre
+   para nada pular de lugar quando liga). */
+.control--audio {
+  padding: 8px;
+  margin: -8px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.control--audio:has(#toggle-audio[aria-pressed='true']) {
+  border-color: var(--accent-line);
+  background: rgb(240 195 106 / 4%);
+}
+
+/* Ao vivo: ligado = dourado; Emergência, Tela preta e Ocultar letra continuam vermelhos. */
+.live-grid button {
+  border-radius: 10px;
+}
+.live-grid .live-emergency {
+  background: rgb(179 38 30 / 12%);
+}
+
+/* ---------- Brilho de ouro (pedido do operador, 01/12) ----------
+   Só CSS e só quando o operador interage: nada fica se mexendo sozinho na hora do culto.
+   Nenhuma regra aqui muda o que os botões fazem. */
+@property --glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes lumina-glow-turn {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+@keyframes lumina-shine {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+
+/* Cartões: ao passar o mouse, um filete dourado percorre a borda (luz batendo em metal). */
+.card {
+  position: relative;
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    rgb(240 195 106 / 0%) 40deg,
+    rgb(255 222 150 / 95%) 80deg,
+    rgb(240 195 106 / 0%) 130deg,
+    transparent 360deg
+  );
+  /* Mostra o gradiente só no anel da borda, não no miolo do cartão. */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.card:hover {
+  border-color: rgb(240 195 106 / 28%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%), 0 0 22px rgb(240 195 106 / 8%);
+}
+.card:hover::before {
+  opacity: 1;
+  /* A volta só gira enquanto o mouse está em cima. */
+  animation: lumina-glow-turn 3.2s linear infinite;
+}
+
+/* Botões: um reflexo dourado atravessa o botão uma vez ao passar o mouse (e ao ligar uma chave). */
+button:not(.bg-thumb):not(.te-reset) {
+  background-image: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgb(255 226 160 / 22%) 50%,
+    transparent 62%
+  );
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+}
+button:not(.bg-thumb):not(.te-reset):hover:not(:disabled) {
+  animation: lumina-shine 0.75s ease-out 1;
+  border-color: var(--accent-line);
+}
+button.switch[aria-pressed='true'] {
+  animation: lumina-shine 0.75s ease-out 1;
+}
+button.switch[aria-pressed='true']::after {
+  box-shadow: 0 0 10px rgb(240 195 106 / 45%);
+}
+/* Emergência continua vermelha também no brilho. */
+.live-grid .live-emergency:hover:not(:disabled) {
+  border-color: #e5483c;
+}
+button.primary:hover:not(:disabled) {
+  box-shadow: 0 0 16px rgb(240 195 106 / 35%);
+}
+
+/* Barras: a bolinha brilha enquanto é arrastada. */
+input[type='range'] {
+  transition: filter 0.2s;
+}
+input[type='range']:hover {
+  filter: drop-shadow(0 0 3px rgb(240 195 106 / 30%));
+}
+input[type='range']:active {
+  filter: drop-shadow(0 0 7px rgb(240 195 106 / 65%));
+}
+
+/* Windows com "mostrar animações" desligado: o brilho acende, mas não se mexe. */
+@media (prefers-reduced-motion: reduce) {
+  .card:hover::before {
+    animation: none;
+    --glow-angle: 45deg;
+  }
+  button:not(.bg-thumb):not(.te-reset):hover:not(:disabled),
+  button.switch[aria-pressed='true'] {
+    animation: none;
+  }
+}
+
+/* ---------- Listas de escolha (select) com a cara do Lumina ----------
+   "appearance: base-select" (Chrome 135+; o app usa Chromium 156) deixa estilizar a lista
+   aberta. Em navegador sem suporte, a regra é ignorada e volta a lista padrão do Windows:
+   nada quebra. O valor e o evento "change" funcionam igual. */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  select:hover {
+    border-color: var(--accent-line);
+  }
+  select:open {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  select::picker-icon {
+    color: var(--text-2);
+    transition: rotate 0.2s;
+  }
+  select:open::picker-icon {
+    rotate: 180deg;
+    color: var(--accent);
+  }
+  ::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    max-height: min(60vh, 460px);
+    overflow-y: auto;
+    background: linear-gradient(160deg, #1f2838, #171e2a);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 14px 36px rgb(0 0 0 / 50%), 0 0 0 1px rgb(240 195 106 / 6%);
+  }
+  option {
+    padding: 4px 10px;
+    min-height: 0;
+    line-height: 1.35;
+    border-radius: 8px;
+    gap: 8px;
+    color: var(--text);
+    background: transparent;
+  }
+  option:hover,
+  option:focus-visible {
+    background: rgb(240 195 106 / 12%);
+    color: var(--title);
+    outline: none;
+  }
+  option:checked {
+    background: rgb(240 195 106 / 20%);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  option::checkmark {
+    color: var(--accent);
+  }
+  option:disabled {
+    opacity: 0.45;
+  }
+}
+
+/* Fundo de tinta (Fase 9) nas miniaturas: a camada da imagem (motor) é absoluta e preenche o
+   container do canvas. Recorta para não vazar e deixa o texto da amostra/rótulo por cima. */
+.thumb-media { overflow: hidden; }
+.theme-sample { z-index: 1; }
+.bg-thumb { position: relative; }
+.bg-thumb > span { position: relative; z-index: 1; }
+
+/* Fontes temáticas (Fase 9) — OFL/Apache, servidas em /fonts/. font-weight: 100 900 no @font-face
+   evita "negrito falso" (o arquivo é de um peso só e cobre todos). font-display: swap. */
+@font-face { font-family: "Lumina Marker";   src: url("/fonts/PermanentMarker-Regular.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lumina Graffiti"; src: url("/fonts/Bangers-Regular.ttf") format("truetype");         font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lumina Chalk";    src: url("/fonts/RockSalt-Regular.ttf") format("truetype");        font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lumina Sketch";   src: url("/fonts/PatrickHand-Regular.ttf") format("truetype");     font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lumina Fun";      src: url("/fonts/Chewy-Regular.ttf") format("truetype");           font-weight: 100 900; font-style: normal; font-display: swap; }
+
+
+/* ===== Camadas do fundo de tinta nas miniaturas (espelho do renderer) ===== */
+/* Fundo de tinta (Fase 9): a IMAGEM é esta camada de HTML, atrás do canvas — imune à captura de
+   tela (o canvas, transparente nesses temas, só desenha os respingos e o bass por cima). O motor
+   anima transform/filter desta camada a partir do áudio. Escala base 1.05 dá folga para o tremor
+   sem mostrar a borda. */
+.paint-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 400ms ease;
+}
+.paint-bg--visible {
+  opacity: 1;
+}
+/* A imagem de verdade (<img>), com a onda (filtro SVG) e o pulo aplicados pelo motor. Escala base
+   1.06 dá folga para a distorção/deriva não mostrar a borda. */
+.paint-bg__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transform-origin: center;
+  will-change: transform, filter;
+}
+
+/* Equalizador do bass em HTML (Fase 9) — na frente da imagem de tinta, imune à captura. Barras
+   espelhadas (graves no centro). Cara de tinta neon: topo arredondado orgânico, gradiente da
+   paleta, brilho, leve desfoque e mescla "screen" para reagir como luz sobre a tinta. */
+.bass-dom {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 12%;
+  height: 24%;
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.3%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  filter: blur(0.4px) saturate(1.15);
+  mix-blend-mode: screen;
+}
+.bass-dom--visible {
+  opacity: 1;
+}
+.bass-dom__bar {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  align-self: stretch;
+  transform-origin: bottom center;
+  transform: scaleY(0.03);
+  border-radius: 45% 45% 3px 3px / 60% 60% 3px 3px;
+  background: linear-gradient(to top, var(--bass-c2, #e81f74) 0%, var(--bass-c1, #16c0d8) 85%, #ffffff 100%);
+  box-shadow:
+    0 0 10px var(--bass-c1, #16c0d8),
+    0 0 4px var(--bass-c1, #16c0d8);
+  transition: transform 60ms linear, opacity 120ms linear;
+}
+
+/* Respingos de tinta (Fase 9) — camada SVG na frente da imagem, imune à captura. Cada respingo
+   surge, cresce e some sozinho. As bordas orgânicas vêm do filtro #splat-rough (no SVG). */
+.splat-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.splat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splat-pop 1.6s cubic-bezier(0.18, 0.7, 0.3, 1) forwards;
+}
+@keyframes splat-pop {
+  0% { transform: scale(0.15); opacity: 0; }
+  12% { opacity: 1; }
+  45% { transform: scale(1); }
+  100% { transform: scale(1.08); opacity: 0; }
+}
+
+/* Textura da letra (Fase 9) — grão (tira o aspecto de branco puro) e borda gasta, por tema.
+   Ligadas pelas classes stage--textured / stage--rough e pelas variáveis --text-grain /
+   --text-blend, que applyTextTexture() escreve. Puro CSS/SVG: nada roda por quadro. */
+.stage--textured .block {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: var(--text-grain, none), linear-gradient(var(--lyric-color, #fff), var(--lyric-color, #fff));
+  background-repeat: repeat, no-repeat;
+  background-size: 120px 120px, 100% 100%;
+  background-blend-mode: var(--text-blend, soft-light), normal;
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* Sombra simétrica (sem deslocamento): a sombra deslocada do tema vira uma cópia "fantasma"
+     quando a letra deixa de ser branca chapada. Esta mantém a legibilidade sem o fantasma. */
+  text-shadow: 0 0 0.3em rgb(0 0 0 / 0.75), 0 0 0.6em rgb(0 0 0 / 0.5);
+}
+.stage--rough .block {
+  filter: url(#lumina-text-rough);
+}

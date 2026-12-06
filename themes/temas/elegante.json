@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "elegante",
+  "name": "Elegante",
+  "version": 1,
+  "description": "Composição sofisticada e movimentos suaves.",
+  "colors": {
+    "background": "#0d0709",
+    "primary": "#4a2230",
+    "secondary": "#7a4a3a",
+    "text": "#fbf3e6",
+    "accent": "#d9b77a"
+  },
+  "typography": {
+    "fontFamily": "elegante",
+    "fontWeight": 500,
+    "fontScale": 0.95,
+    "letterSpacing": 0.03,
+    "layouts": [
+      "asymmetric"
+    ]
+  },
+  "motion": {
+    "entry": "mask-reveal",
+    "granularity": "word",
+    "exit": "fade-out",
+    "transition": "sequential",
+    "intensity": 0.7,
+    "speed": 0.75
+  },
+  "graphics": {
+    "background": "poeira-dourada",
+    "intensity": 0.8,
+    "look": {
+      "aurora": 0.4,
+      "particles": {
+        "enabled": true,
+        "color": "#d9b77a",
+        "density": 1.2,
+        "size": 1,
+        "speed": 0.6,
+        "maxHeight": 0.55,
+        "floorGlow": 0.5,
+        "lineY": 0.2,
+        "spread": 0.45,
+        "downShare": 0.2
+      },
+      "highlight": {
+        "color": "#d9b77a",
+        "glow": 0.5
+      }
+    }
+  },
+  "audio": {
+    "focus": "baixo",
+    "intensity": 0.8,
+    "bass": {
+      "style": "ondas",
+      "color": "#d9b77a",
+      "y": 0.2
+    }
+  }
+}

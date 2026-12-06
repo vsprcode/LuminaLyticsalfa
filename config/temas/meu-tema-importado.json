@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "meu-tema-importado",
+  "name": "Meu tema",
+  "version": 1,
+  "description": "",
+  "colors": {
+    "background": "#000000",
+    "primary": "#111316",
+    "secondary": "#1c1f24",
+    "text": "#ffffff",
+    "accent": "#ffffff"
+  },
+  "typography": {
+    "fontFamily": "condensada",
+    "fontWeight": 800,
+    "fontScale": 1.05,
+    "letterSpacing": 0,
+    "lineBreaks": "auto",
+    "layouts": []
+  },
+  "motion": {
+    "entry": "auto",
+    "granularity": "char",
+    "exit": "scale-out",
+    "transition": "sequential",
+    "intensity": 2,
+    "speed": 0.8
+  },
+  "graphics": {
+    "background": "palco",
+    "intensity": 1,
+    "look": {
+      "aurora": 1,
+      "surface": {
+        "texture": "grain",
+        "textureAmount": 0.15,
+        "camera": 0.45,
+        "blur": 0.2
+      },
+      "transition": "mascara",
+      "lighting": {
+        "ambient": 0,
+        "radial": 0.28,
+        "radialX": 1,
+        "radialY": 1.25,
+        "radialRadius": 0.65,
+        "radialColor": "#c219b4",
+        "raysColor": "#ff6be4",
+        "rays": 0.35,
+        "raysAngle": 20,
+        "pulse": 0.5,
+        "reactive": 0.6,
+        "bloom": 1.15,
+        "bloomThreshold": 0.5
+      },
+      "particles": {
+        "color": "#e000f0",
+        "density": 3,
+        "size": 0.5,
+        "speed": 1,
+        "opacity": 0.5,
+        "depthBlur": 0,
+        "lineY": 0,
+        "maxHeight": 0.38,
+        "spread": 0.85,
+        "downShare": 0.25,
+        "floorGlow": 0.2
+      }
+    }
+  },
+  "audio": {
+    "focus": "bateria",
+    "intensity": 2,
+    "bass": {
+      "style": "ondas",
+      "color": "#a001a2",
+      "y": 0.15
+    }
+  }
+}
