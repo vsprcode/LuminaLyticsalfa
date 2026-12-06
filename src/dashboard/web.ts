@@ -1,18 +1,13 @@
 import { logBands } from '../engines/audio/analysis.ts';
-import './style.css';
-import './workspace.css';
 import './web.css';
 
 const audioView = document.querySelector<HTMLElement>('#audio')!;
-for (const view of document.querySelectorAll('.workspace-view')) {
-  if (view !== audioView) view.remove();
-}
-for (const link of document.querySelectorAll<HTMLAnchorElement>('.rail nav a')) {
-  if (link.hash !== '#audio') link.remove();
-}
-document.querySelector('.theme-dialog')?.remove();
+const banner = document.createElement('p');
+banner.className = 'live-banner';
+banner.textContent = 'Painel web. O espectrograma funciona no navegador. Holyrics, simulador e comandos do telão usam o aplicativo local.';
+document.querySelector('.workspace-head')!.after(banner);
 
-audioView.innerHTML = `
+audioView.insertAdjacentHTML('afterbegin', `
   <section class="card web-audio" aria-labelledby="spectrum-title">
     <h2 id="spectrum-title">Espectrograma de áudio</h2>
     <p class="hint">Veja as frequências do microfone ou de um arquivo ao longo do tempo. O áudio é processado neste navegador.</p>
@@ -27,12 +22,8 @@ audioView.innerHTML = `
       <canvas id="spectrum" width="720" height="144" aria-label="Espectrograma de 40 Hz a 12 kHz. As frequências graves ficam embaixo e o áudio mais recente à direita."></canvas>
       <figcaption>Tempo →</figcaption>
     </figure>
-    <p class="hint">Para operar o Holyrics e enviar os efeitos ao telão da apresentação, use o painel local do Lumina.</p>
   </section>
-`;
-
-await import('./workspace.ts');
-await import('./welcome.ts');
+`);
 
 const mic = document.querySelector<HTMLButtonElement>('#spectrum-mic')!;
 const file = document.querySelector<HTMLInputElement>('#spectrum-file')!;
@@ -148,11 +139,20 @@ file.onchange = () => {
   void start(selected);
 };
 stop.onclick = () => { release(); status.textContent = 'Captura interrompida.'; };
-fullscreen.textContent = 'Tela cheia';
-fullscreen.onclick = () => {
+const fullButton = document.createElement('button');
+fullButton.type = 'button';
+fullButton.textContent = 'Tela cheia';
+figure.before(fullButton);
+fullButton.onclick = () => {
   if (!figure.requestFullscreen) { status.textContent = 'Tela cheia indisponível neste navegador.'; return; }
   void figure.requestFullscreen().catch(() => { status.textContent = 'Tela cheia indisponível neste navegador.'; });
 };
+const previewMessage = document.createElement('p');
+previewMessage.className = 'web-preview-message';
+previewMessage.textContent = 'A prévia da apresentação usa o aplicativo local.';
+document.querySelector('#preview')!.after(previewMessage);
+fullscreen.onclick = () => { location.hash = 'audio'; };
+fullscreen.textContent = 'Abrir espectrograma';
 window.addEventListener('pagehide', release);
 document.querySelector('#panel-exit')?.addEventListener('click', () => {
   release();

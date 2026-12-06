@@ -37,6 +37,8 @@ const logList = $<HTMLOListElement>('log');
 const logDebug = $<HTMLInputElement>('log-debug');
 const toast = $('toast');
 
+const web = import.meta.env.MODE === 'web';
+const localRequired = 'Este controle precisa do servidor local do Lumina.';
 let status: StatusSnapshot | null = null;
 
 let formTouched = false;
@@ -70,6 +72,10 @@ function notify(message: string, isError = false): void {
 }
 
 async function control(action: string, body: Record<string, unknown> = {}): Promise<void> {
+  if (web) {
+    notify(localRequired);
+    return;
+  }
   try {
     const res = await fetch(`/control/${action}`, {
       method: 'POST',
@@ -296,6 +302,7 @@ for (const [pickerId, map] of [
 
 /** Chamada ao servidor que devolve os dados (ou lança o erro com a mensagem do servidor). */
 async function request(action: string, body: Record<string, unknown> = {}): Promise<Record<string, unknown>> {
+  if (web) throw new Error(localRequired);
   const res = await fetch(`/control/${action}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown> & { error?: string; status?: StatusSnapshot };
   if (data.status) render(data.status);
@@ -1264,6 +1271,7 @@ if (lumina) {
 }
 
 $('open-projection').addEventListener('click', () => {
+  if (web) return;
   if (lumina) {
     void lumina.showProjection();
     return;
@@ -1346,6 +1354,7 @@ for (const [id, action] of Object.entries(LIVE_TOGGLES)) {
   });
 }
 $('live-audio').addEventListener('click', () => {
+  if (web) { location.hash = 'audio'; return; }
   const on = $('live-audio').getAttribute('aria-pressed') === 'true';
   void control('audio/enabled', { enabled: !on });
 });
@@ -1354,6 +1363,7 @@ function applyPreviewLite(lite: boolean): void {
   const btn = $('preview-lite');
   btn.setAttribute('aria-pressed', String(lite));
   btn.textContent = lite ? 'Prévia leve: ligada' : 'Prévia leve: desligada';
+  if (web) return;
   const src = lite ? '/renderer/?preview=1&lite=1' : '/renderer/?preview=1';
   const frame = $('preview') as HTMLIFrameElement;
   if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
@@ -1385,6 +1395,7 @@ $('toggle-emphasis').addEventListener('click', () => {
   void control('typography/emphasis', { enabled: !on });
 });
 $('metrics-export').addEventListener('click', async () => {
+  if (web) { notify(localRequired); return; }
   const res = await fetch('/local/metrics');
   const data: unknown = await res.json();
   const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), status, ...(data as object) }, null, 2)], {
@@ -1428,4 +1439,10 @@ const socket = new ReconnectingSocket(socketUrl('role=dashboard'), {
   onOpen: () => ($('ws-indicator').dataset.state = 'ok'),
   onClose: () => ($('ws-indicator').dataset.state = 'down'),
 });
-socket.start();
+if (web) {
+  tokenInput.disabled = true;
+  setText('token-hint', 'Configure o token no aplicativo local.');
+  void import('./web.ts');
+} else {
+  socket.start();
+}
