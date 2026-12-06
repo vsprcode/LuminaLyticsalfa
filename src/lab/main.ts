@@ -165,18 +165,18 @@ function setupAudio(updateMeter: () => void) {
   const status = select('status');
   let context: AudioContext | undefined;
   let mediaStream: MediaStream | undefined;
-  let audio: HTMLAudioElement | undefined;
-  let audioUrl: string | undefined;
+  let audio: AudioBufferSourceNode | undefined;
   let animation = 0;
 
   function stop() {
     cancelAnimationFrame(animation);
     mediaStream?.getTracks().forEach(track => track.stop());
     mediaStream = undefined;
-    audio?.pause();
-    audio = undefined;
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
-    audioUrl = undefined;
+    if (audio) {
+      audio.onended = null;
+      audio.stop();
+      audio = undefined;
+    }
     if (context) void context.close();
     context = undefined;
     play.textContent = 'Iniciar';
@@ -202,6 +202,7 @@ function setupAudio(updateMeter: () => void) {
     const mode = source.value;
     const file = fileInput.files?.[0];
     if (mode === 'file' && !file) { status.textContent = 'Escolha um arquivo de áudio.'; return; }
+    if (mode === 'file' && file!.size > 32_000_000) { status.textContent = 'Escolha um arquivo de áudio de até 32 MB.'; return; }
     play.disabled = source.disabled = fileInput.disabled = true;
     try {
       let analyser: AnalyserNode | undefined;
@@ -215,12 +216,13 @@ function setupAudio(updateMeter: () => void) {
           mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
           context.createMediaStreamSource(mediaStream).connect(analyser);
         } else {
-          audioUrl = URL.createObjectURL(file!);
-          audio = new Audio(audioUrl);
-          context.createMediaElementSource(audio).connect(analyser);
+          const buffer = await context.decodeAudioData(await file!.arrayBuffer());
+          audio = context.createBufferSource();
+          audio.buffer = buffer;
+          audio.connect(analyser);
           analyser.connect(context.destination);
           audio.onended = () => { stop(); status.textContent = 'Fim do áudio.'; };
-          await audio.play();
+          audio.start();
         }
       }
       const spectrum = new Uint8Array(analyser?.frequencyBinCount ?? 0);
