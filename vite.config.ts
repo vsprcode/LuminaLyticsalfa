@@ -18,7 +18,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         dashboard: resolve(root, 'dashboard/index.html'),
-        lab: resolve(root, 'lab/index.html'),
         renderer: resolve(root, 'renderer/index.html'),
       },
     },
