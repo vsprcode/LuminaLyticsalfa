@@ -10,12 +10,12 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     tailwindcss(),
     {
-      name: 'lumina-web-dashboard',
+      name: 'lumina-web-preview',
       transformIndexHtml: {
         order: 'pre',
         handler(html, { path }) {
           return mode === 'web' && path === '/dashboard/index.html'
-            ? html.replace('src="./main.ts"', 'src="./web.ts"')
+            ? html.replace(' src="/renderer/?preview=1"', ' hidden')
             : html;
         },
       },
