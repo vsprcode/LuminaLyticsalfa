@@ -1,10 +1,12 @@
 import { logBands } from '../engines/audio/analysis.ts';
+import { sendProjectionAudio } from './web-projection.ts';
+export { controlProjection } from './web-projection.ts';
 import './web.css';
 
 const audioView = document.querySelector<HTMLElement>('#audio')!;
 const banner = document.createElement('p');
 banner.className = 'live-banner';
-banner.textContent = 'Painel web. O espectrograma funciona no navegador. Holyrics, simulador e comandos do telão usam o aplicativo local.';
+banner.textContent = 'Painel web. Use o Simulador para testar letras, efeitos e controles no telão. A conexão com o Holyrics usa o aplicativo local.';
 document.querySelector('.workspace-head')!.after(banner);
 
 audioView.insertAdjacentHTML('afterbegin', `
@@ -31,7 +33,6 @@ const stop = document.querySelector<HTMLButtonElement>('#spectrum-stop')!;
 const status = document.querySelector<HTMLElement>('#spectrum-status')!;
 const figure = document.querySelector<HTMLElement>('#spectrum-figure')!;
 const canvas = document.querySelector<HTMLCanvasElement>('#spectrum')!;
-const fullscreen = document.querySelector<HTMLButtonElement>('#open-projection')!;
 const painter = canvas.getContext('2d')!;
 const column = painter.createImageData(1, canvas.height);
 const bands = new Float32Array(canvas.height);
@@ -58,6 +59,7 @@ function release() {
   context = undefined;
   if (previous) void previous.close();
   stop.disabled = true;
+  sendProjectionAudio(null);
 }
 
 async function start(input: File | null) {
@@ -99,6 +101,7 @@ async function start(input: File | null) {
       next = now + 30;
       analyser.getByteFrequencyData(spectrum);
       logBands(spectrum, session.sampleRate, analyser.fftSize, bands);
+      sendProjectionAudio(bands);
       painter.drawImage(canvas, -1, 0);
       for (let row = 0; row < canvas.height; row++) {
         const level = bands[canvas.height - row - 1]!;
@@ -147,12 +150,6 @@ fullButton.onclick = () => {
   if (!figure.requestFullscreen) { status.textContent = 'Tela cheia indisponível neste navegador.'; return; }
   void figure.requestFullscreen().catch(() => { status.textContent = 'Tela cheia indisponível neste navegador.'; });
 };
-const previewMessage = document.createElement('p');
-previewMessage.className = 'web-preview-message';
-previewMessage.textContent = 'A prévia da apresentação usa o aplicativo local.';
-document.querySelector('#preview')!.after(previewMessage);
-fullscreen.onclick = () => { location.hash = 'audio'; };
-fullscreen.textContent = 'Abrir espectrograma';
 window.addEventListener('pagehide', release);
 document.querySelector('#panel-exit')?.addEventListener('click', () => {
   release();
