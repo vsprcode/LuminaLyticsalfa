@@ -1,9 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "npm run build && cp -R themes/fonts dist/fonts",
+  "buildCommand": "npm run build -- --mode web && cp -R themes/fonts dist/fonts",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/", "destination": "/dashboard/", "permanent": false }
+    { "source": "/", "destination": "/dashboard/", "permanent": false },
+    { "source": "/renderer/", "destination": "/dashboard/#audio", "permanent": false }
   ]
 }
